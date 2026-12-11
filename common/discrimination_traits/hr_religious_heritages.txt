@@ -1,4 +1,4 @@
-hr_heritage_hellenic = {
+﻿hr_heritage_hellenic = {
     type = heritage
     trait_group = hr_heritage_group_hellenic
 }

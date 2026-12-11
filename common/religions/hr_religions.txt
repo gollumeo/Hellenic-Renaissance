@@ -1,4 +1,4 @@
-hr_hellenism = {
+﻿hr_hellenism = {
     icon = "gfx/interface/icons/religion_icons/hr_hellenism.dds"
     heritage = hr_heritage_hellenic
 }

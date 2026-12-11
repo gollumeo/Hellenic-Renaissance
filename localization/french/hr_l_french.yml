@@ -4,7 +4,6 @@
  hr_heritage_group_hellenic: "Hellénique"
  hr_restore_hellenism: "Restaurer l'hellénisme"
  hr_restore_hellenism_desc: "La redécouverte de nos traditions antiques ouvre la voie à une renaissance spirituelle et intellectuelle de la civilisation hellénique."
- state_hr_hellenism_standard_of_living_add: "Niveau de vie des populations hellénistes"
  hr_ig_hellenic_clergy: "Clergé hellénique"
  hr_initial_conversion_tt: "#P [SCOPE.GetRootScope.ScriptValue('hr_initial_conversion_rate')|%0]#! (#bold [SCOPE.GetRootScope.ScriptValue('hr_initial_conversion_count')|K0]#! @population!) de la population orthodoxe de Grèce suivront la religion $hr_hellenism$."
  hr_ideology_hellenic_humanism: "Humanisme hellénique"

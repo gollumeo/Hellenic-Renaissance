@@ -1,4 +1,4 @@
-hr_convert_initial_believers = {
+﻿hr_convert_initial_believers = {
     custom_tooltip = hr_initial_conversion_tt
 
     hidden_effect = {

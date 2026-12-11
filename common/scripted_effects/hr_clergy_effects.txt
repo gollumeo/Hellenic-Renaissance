@@ -1,4 +1,4 @@
-# Scope: country
+﻿# Scope: country
 hr_establish_hellenic_clergy = {
     ig:ig_devout ?= {
         set_interest_group_name = hr_ig_hellenic_clergy
