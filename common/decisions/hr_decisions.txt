@@ -20,6 +20,17 @@
 
     when_taken = {
         set_state_religion = rel:hr_hellenism
+
+        every_scope_pop = {
+            limit = {
+                religion = rel:orthodox
+            }
+
+            change_pop_religion = {
+                target = rel:hr_hellenism
+                value = 0.05
+            }
+        }
     }
 
     ai_chance = 0
