@@ -9,7 +9,7 @@ hr_ig_trait_withdrawal_of_scholars = {
 }
 
 hr_ig_trait_olympian_mandate = {
-    icon = "gfx/interface/icons/ig_trait_icons/divine_right.dds"
+    icon = "gfx/interface/icons/ig_trait_icons/hr_olympian_mandate.dds"
     min_approval = happy
 
     modifier = {
