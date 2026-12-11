@@ -1,5 +1,4 @@
 hr_hellenism = {
-    icon = "gfx/interface/icons/religion_icons/orthodox.dds"
+    icon = "gfx/interface/icons/religion_icons/hr_hellenism.dds"
     heritage = hr_heritage_hellenic
-    color = { 0.85 0.70 0.30 }
 }
