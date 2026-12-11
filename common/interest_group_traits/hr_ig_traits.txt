@@ -16,3 +16,13 @@ hr_ig_trait_olympian_mandate = {
         country_authority_mult = 0.1
     }
 }
+
+hr_ig_trait_athenas_legacy = {
+    icon = "gfx/interface/icons/ig_trait_icons/pious_fiction.dds"
+
+    min_approval = loyal
+
+    modifier = {
+        state_education_access_add = 0.1
+    }
+}

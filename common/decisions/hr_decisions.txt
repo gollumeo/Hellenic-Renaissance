@@ -50,6 +50,7 @@
 
             set_ig_trait = ig_trait:hr_ig_trait_withdrawal_of_scholars
             set_ig_trait = ig_trait:hr_ig_trait_olympian_mandate
+            set_ig_trait = ig_trait:hr_ig_trait_athenas_legacy
         }
     }
 
