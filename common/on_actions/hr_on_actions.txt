@@ -1,0 +1,11 @@
+﻿on_monthly_pulse_country = {
+    on_actions = {
+        hr_monthly_restoration_pulse
+    }
+}
+
+hr_monthly_restoration_pulse = {
+    effect = {
+        hr_try_display_orthodox_concerns = yes
+    }
+}

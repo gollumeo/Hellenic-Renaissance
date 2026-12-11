@@ -32,30 +32,26 @@
             random_list = {
                 25 = {
                     trigger_event = {
-                        id = hr_restoration.2
+                        id = hr_restoration.3
                         days = 30
-                        popup = yes
                     }
                 }
                 25 = {
                     trigger_event = {
-                        id = hr_restoration.2
+                        id = hr_restoration.3
                         days = 45
-                        popup = yes
                     }
                 }
                 25 = {
                     trigger_event = {
-                        id = hr_restoration.2
+                        id = hr_restoration.3
                         days = 60
-                        popup = yes
                     }
                 }
                 25 = {
                     trigger_event = {
-                        id = hr_restoration.2
+                        id = hr_restoration.3
                         days = 90
-                        popup = yes
                     }
                 }
             }
