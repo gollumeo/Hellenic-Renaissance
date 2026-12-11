@@ -1,0 +1,3 @@
+﻿INJECT:set_ig_trait = {
+    global = SET_IG_TRAIT_THIRD
+}
