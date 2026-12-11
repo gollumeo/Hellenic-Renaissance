@@ -7,3 +7,12 @@ hr_ig_trait_withdrawal_of_scholars = {
         country_tech_research_speed_mult = -0.1
     }
 }
+
+hr_ig_trait_olympian_mandate = {
+    icon = "gfx/interface/icons/ig_trait_icons/divine_right.dds"
+    min_approval = happy
+
+    modifier = {
+        country_authority_mult = 0.1
+    }
+}
