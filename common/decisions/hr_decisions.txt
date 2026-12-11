@@ -13,32 +13,15 @@
             }
             any_scope_building = {
                 is_building_type = building_university
-                level > 0
+                level >= 1
             }
         }
     }
 
     when_taken = {
         set_state_religion = rel:hr_hellenism
-
         hr_convert_initial_believers = yes
-
-        ig:ig_devout ?= {
-            set_interest_group_name = hr_ig_hellenic_clergy
-
-            remove_ideology = ideology_orthodox_patriarch
-            add_ideology = hr_ideology_hellenic_humanism
-
-            remove_ideology = ideology_pious
-            add_ideology = hr_ideology_enlightened_piety
-
-            remove_ideology = ideology_moralist
-            add_ideology = hr_ideology_olympian_order
-
-            set_ig_trait = ig_trait:hr_ig_trait_withdrawal_of_scholars
-            set_ig_trait = ig_trait:hr_ig_trait_olympian_mandate
-            set_ig_trait = ig_trait:hr_ig_trait_athenas_legacy
-        }
+        hr_establish_hellenic_clergy = yes
     }
 
     ai_chance = 0
