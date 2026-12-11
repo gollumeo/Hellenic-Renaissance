@@ -1,4 +1,8 @@
-﻿hr_initial_conversion_count = {
+﻿hr_initial_conversion_rate = {
+    value = 0.05
+}
+
+hr_initial_conversion_count = {
     value = 0
 
     every_scope_pop = {
@@ -9,5 +13,5 @@
         add = total_size
     }
 
-    multiply = 0.05
+    multiply = hr_initial_conversion_rate
 }

@@ -6,7 +6,7 @@
  hr_restore_hellenism_desc: "La redécouverte de nos traditions antiques ouvre la voie à une renaissance spirituelle et intellectuelle de la civilisation hellénique."
  state_hr_hellenism_standard_of_living_add: "Niveau de vie des populations hellénistes"
  hr_ig_hellenic_clergy: "Clergé hellénique"
- hr_initial_conversion_tt: "#P 5%#! (#bold [SCOPE.GetRootScope.ScriptValue('hr_initial_conversion_count')|K0]#! @population!) de la population orthodoxe de Grèce suivront la religion $hr_hellenism$."
+ hr_initial_conversion_tt: "#P [SCOPE.GetRootScope.ScriptValue('hr_initial_conversion_rate')|%0]#! (#bold [SCOPE.GetRootScope.ScriptValue('hr_initial_conversion_count')|K0]#! @population!) de la population orthodoxe de Grèce suivront la religion $hr_hellenism$."
  hr_ideology_hellenic_humanism: "Humanisme hellénique"
  hr_ideology_hellenic_humanism_desc: "Ce groupe considère la sagesse, la connaissance et la raison comme les fondements d'une société prospère. Il entend concilier les traditions spirituelles helléniques avec le progrès scientifique et la gouvernance éclairée."
  hr_ideology_enlightened_piety: "Piété éclairée"

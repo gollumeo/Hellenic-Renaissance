@@ -9,7 +9,7 @@ hr_convert_initial_believers = {
 
             change_pop_religion = {
                 target = rel:hr_hellenism
-                value = 0.05
+                value = hr_initial_conversion_rate
             }
         }
     }
