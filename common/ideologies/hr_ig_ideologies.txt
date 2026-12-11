@@ -1,0 +1,7 @@
+hr_ideology_hellenic_humanism = {
+    icon = "gfx/interface/icons/ideology_icons/egalitarian.dds"
+
+    lawgroup_distribution_of_power = {
+        law_technocracy = strongly_approve
+    }
+}
