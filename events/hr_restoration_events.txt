@@ -21,3 +21,26 @@ hr_restoration.1 = {
         default_option = yes
     }
 }
+
+hr_restoration.2 = {
+    type = country_event
+    placement = root
+
+    title = hr_restoration.2.t
+    desc = hr_restoration.2.d
+
+    duration = 3
+
+    trigger = {
+        hr_has_hellenic_state_religion = yes
+
+        any_scope_pop = {
+            religion = rel:orthodox
+        }
+    }
+
+    option = {
+        name = hr_restoration.2.a
+        default_option = yes
+    }
+}

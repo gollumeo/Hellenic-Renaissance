@@ -28,6 +28,12 @@
                 id = hr_restoration.1
                 popup = yes
             }
+
+            trigger_event = {
+                id = hr_restoration.2
+                days = 30
+                popup = yes
+            }
         }
     }
 
