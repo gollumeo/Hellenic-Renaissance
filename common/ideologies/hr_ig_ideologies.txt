@@ -17,9 +17,9 @@ hr_ideology_enlightened_piety = {
     }
 
     lawgroup_health_system = {
+        law_no_health_system = strongly_disapprove
+        law_private_health_insurance = neutral
         law_charitable_health_system = approve
-        law_public_health_insurance = neutral
-        law_no_health_system = disapprove
-        law_private_health_insurance = disapprove
+        law_public_health_insurance = strongly_approve
     }
 }
