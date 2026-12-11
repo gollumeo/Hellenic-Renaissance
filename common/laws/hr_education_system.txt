@@ -7,7 +7,7 @@
     progressiveness = 50
 
     is_visible = {
-        country_has_state_religion = rel:hr_hellenism
+        hr_has_hellenic_state_religion = yes
     }
 
     unlocking_technologies = {
@@ -31,7 +31,7 @@
 INJECT:law_public_schools = {
     is_visible = {
         NOT = {
-            country_has_state_religion = rel:hr_hellenism
+            hr_has_hellenic_state_religion = yes
         }
     }
 }

@@ -1,0 +1,3 @@
+﻿hr_has_hellenic_state_religion = {
+    country_has_state_religion = rel:hr_hellenism
+}

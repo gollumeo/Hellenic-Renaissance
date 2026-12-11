@@ -2,7 +2,7 @@
     is_shown = {
         c:GRE ?= THIS
         NOT = {
-            religion = rel:hr_hellenism
+            hr_has_hellenic_state_religion = yes
         }
     }
 
