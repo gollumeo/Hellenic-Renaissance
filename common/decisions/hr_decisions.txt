@@ -38,6 +38,7 @@
 
         ig:ig_devout ?= {
             set_interest_group_name = hr_ig_hellenic_clergy
+            remove_ideology = ideology_orthodox_patriarch
         }
     }
 
