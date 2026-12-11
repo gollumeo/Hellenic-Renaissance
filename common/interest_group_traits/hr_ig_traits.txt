@@ -1,5 +1,5 @@
 ﻿hr_ig_trait_withdrawal_of_scholars = {
-    icon = "gfx/interface/icons/ig_trait_icons/pious_fiction.dds"
+    icon = "gfx/interface/icons/ig_trait_icons/hr_withdrawal_of_scholars.dds"
 
     max_approval = unhappy
 
