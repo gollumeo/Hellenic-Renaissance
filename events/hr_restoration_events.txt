@@ -8,6 +8,12 @@ hr_restoration.1 = {
     desc = hr_restoration.1.d
     flavor = hr_restoration.1.f
 
+    event_image = {
+        texture = "gfx/event_pictures/hr_return_of_the_olympians.dds"
+    }
+
+    on_opened_soundeffect = "event:/SFX/Events/asia/confucianism_shinto"
+
     duration = 3
 
     option = {
