@@ -21,15 +21,23 @@
     when_taken = {
         set_state_religion = rel:hr_hellenism
 
-        every_scope_pop = {
-            limit = {
-                religion = rel:orthodox
-            }
+        custom_tooltip = hr_initial_conversion_tt
 
-            change_pop_religion = {
-                target = rel:hr_hellenism
-                value = 0.05
+        hidden_effect = {
+            every_scope_pop = {
+                limit = {
+                    religion = rel:orthodox
+                }
+
+                change_pop_religion = {
+                    target = rel:hr_hellenism
+                    value = 0.05
+                }
             }
+        }
+
+        ig:ig_devout ?= {
+            set_interest_group_name = hr_ig_hellenic_clergy
         }
     }
 

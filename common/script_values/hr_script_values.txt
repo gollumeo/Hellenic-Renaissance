@@ -1,0 +1,13 @@
+﻿hr_initial_conversion_count = {
+    value = 0
+
+    every_scope_pop = {
+        limit = {
+            religion = rel:orthodox
+        }
+
+        add = total_size
+    }
+
+    multiply = 0.05
+}
