@@ -4,10 +4,7 @@ hr_establish_hellenic_clergy = {
         set_interest_group_name = hr_ig_hellenic_clergy
 
         hr_establish_hellenic_doctrine = yes
-
-        set_ig_trait = ig_trait:hr_ig_trait_withdrawal_of_scholars
-        set_ig_trait = ig_trait:hr_ig_trait_olympian_mandate
-        set_ig_trait = ig_trait:hr_ig_trait_athenas_legacy
+        hr_establish_hellenic_institutional_traits = yes
     }
 }
 
@@ -21,4 +18,11 @@ hr_establish_hellenic_doctrine = {
 
     remove_ideology = ideology_moralist
     add_ideology = hr_ideology_olympian_order
+}
+
+# Scope: interest_group
+hr_establish_hellenic_institutional_traits = {
+    set_ig_trait = ig_trait:hr_ig_trait_withdrawal_of_scholars
+    set_ig_trait = ig_trait:hr_ig_trait_olympian_mandate
+    set_ig_trait = ig_trait:hr_ig_trait_athenas_legacy
 }
