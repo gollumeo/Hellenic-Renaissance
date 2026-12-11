@@ -1,0 +1,3 @@
+hr_heritage_group_hellenic = {
+    type = heritage
+}

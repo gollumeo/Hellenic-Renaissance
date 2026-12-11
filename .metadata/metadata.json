@@ -1,0 +1,12 @@
+{
+  "name" : "Hellenic Renaissance",
+	"id" : "",
+  "version" : "",
+  "supported_game_version" : "1.15.*",
+  "short_description" : "",
+  "tags" : [],
+  "relationships" : [],
+  "game_custom_data" : {
+    "multiplayer_synchronized" : true
+  }
+}

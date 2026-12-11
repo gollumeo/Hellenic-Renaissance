@@ -1,0 +1,26 @@
+hr_restore_hellenism = {
+    is_shown = {
+        c:GRE ?= THIS
+        NOT = {
+            religion = rel:hr_hellenism
+        }
+    }
+
+    possible = {
+        any_scope_state = {
+            state_region = {
+                is_homeland = cu:greek
+            }
+            any_scope_building = {
+                is_building_type = building_university
+                level > 0
+            }
+        }
+    }
+
+    when_taken = {
+        set_state_religion = rel:hr_hellenism
+    }
+
+    ai_chance = 0
+}
