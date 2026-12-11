@@ -29,10 +29,35 @@
                 popup = yes
             }
 
-            trigger_event = {
-                id = hr_restoration.2
-                days = 30
-                popup = yes
+            random_list = {
+                25 = {
+                    trigger_event = {
+                        id = hr_restoration.2
+                        days = 30
+                        popup = yes
+                    }
+                }
+                25 = {
+                    trigger_event = {
+                        id = hr_restoration.2
+                        days = 45
+                        popup = yes
+                    }
+                }
+                25 = {
+                    trigger_event = {
+                        id = hr_restoration.2
+                        days = 60
+                        popup = yes
+                    }
+                }
+                25 = {
+                    trigger_event = {
+                        id = hr_restoration.2
+                        days = 90
+                        popup = yes
+                    }
+                }
             }
         }
     }
