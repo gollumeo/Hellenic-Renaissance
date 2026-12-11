@@ -1,0 +1,9 @@
+hr_ig_trait_withdrawal_of_scholars = {
+    icon = "gfx/interface/icons/ig_trait_icons/pious_fiction.dds"
+
+    max_approval = unhappy
+
+    modifier = {
+        country_tech_research_speed_mult = -0.1
+    }
+}
