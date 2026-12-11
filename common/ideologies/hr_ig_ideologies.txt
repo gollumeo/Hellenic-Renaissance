@@ -5,3 +5,21 @@ hr_ideology_hellenic_humanism = {
         law_technocracy = strongly_approve
     }
 }
+
+hr_ideology_enlightened_piety = {
+    icon = "gfx/interface/icons/ideology_icons/pious.dds"
+
+    lawgroup_education_system = {
+        law_no_schools = strongly_disapprove
+        law_private_schools = neutral
+        law_religious_schools = approve
+        law_public_schools = strongly_approve
+    }
+
+    lawgroup_health_system = {
+        law_charitable_health_system = approve
+        law_public_health_insurance = neutral
+        law_no_health_system = disapprove
+        law_private_health_insurance = disapprove
+    }
+}
