@@ -44,6 +44,9 @@
 
             remove_ideology = ideology_pious
             add_ideology = hr_ideology_enlightened_piety
+
+            remove_ideology = ideology_moralist
+            add_ideology = hr_ideology_olympian_order
         }
     }
 
