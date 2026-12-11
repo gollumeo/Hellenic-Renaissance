@@ -3,6 +3,7 @@
         c:GRE ?= THIS
         NOT = {
             hr_has_hellenic_state_religion = yes
+            has_variable = hr_hellenism_restored
         }
     }
 
@@ -19,6 +20,8 @@
     }
 
     when_taken = {
+        set_variable = hr_hellenism_restored
+
         set_state_religion = rel:hr_hellenism
         hr_convert_initial_believers = yes
         hr_establish_hellenic_clergy = yes
