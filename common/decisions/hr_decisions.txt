@@ -1,4 +1,4 @@
-hr_restore_hellenism = {
+﻿hr_restore_hellenism = {
     is_shown = {
         c:GRE ?= THIS
         NOT = {
