@@ -22,6 +22,13 @@
         set_state_religion = rel:hr_hellenism
         hr_convert_initial_believers = yes
         hr_establish_hellenic_clergy = yes
+
+        hidden_effect = {
+            trigger_event = {
+                id = hr_restoration.1
+                popup = yes
+            }
+        }
     }
 
     ai_chance = 0
