@@ -45,4 +45,29 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    protestant_succession_fixture_is_valid = {
+        success = {
+            c:PRU ?= {
+                var:hr_test_protestant_succession_fixture_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_selects_protestantism_when_demographically_dominant = {
+        success = {
+            c:PRU ?= {
+                var:hr_test_protestant_succession_fixture_valid = yes
+                country_has_state_religion = rel:protestant
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }

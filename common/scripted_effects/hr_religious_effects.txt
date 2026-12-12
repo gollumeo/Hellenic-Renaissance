@@ -16,5 +16,17 @@
 }
 
 hr_abandon_hellenism = {
-    set_state_religion = rel:orthodox
+    if = {
+        limit = {
+            religion_percent_country = {
+                target = rel:protestant
+                value > 0.5
+            }
+        }
+
+        set_state_religion = rel:protestant
+    }
+    else = {
+        set_state_religion = rel:orthodox
+    }
 }
