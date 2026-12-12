@@ -5,6 +5,7 @@
         hr_test_catholic_succession_setup
         hr_test_relative_majority_succession_setup
         hr_test_hellenic_majority_succession_setup
+        hr_test_political_succession_setup
     }
 }
 
@@ -562,6 +563,395 @@ hr_test_hellenic_majority_succession_setup = {
             # Act
 
             hr_abandon_hellenism = yes
+        }
+    }
+}
+
+hr_test_political_succession_setup = {
+    effect = {
+        c:SWE = {
+            set_variable = { name = hr_test_political_demographic_tie_valid value = no }
+            set_variable = { name = hr_test_political_strength_inequality_valid value = no }
+            set_variable = { name = hr_test_protestant_political_selection_valid value = no }
+
+            # Arrange
+
+            set_variable = hr_hellenism_restored
+
+            set_state_religion = rel:hr_hellenism
+
+            every_scope_pop = {
+                limit = {
+                    NOT = {
+                        religion = rel:hr_hellenism
+                    }
+                }
+
+                change_pop_religion = {
+                    target = rel:hr_hellenism
+                    value = 1
+                }
+            }
+
+            capital = {
+                create_pop = {
+                    culture = swedish
+                    religion = catholic
+                    pop_type = laborers
+                    size = 100000
+                }
+
+                create_pop = {
+                    culture = swedish
+                    religion = protestant
+                    pop_type = laborers
+                    size = 100000
+                }
+            }
+
+            # Establish Protestant political dominance
+
+            every_scope_pop = {
+                limit = { religion = rel:catholic }
+
+                set_pop_wealth = {
+                    wealth_distribution = { value = 5 }
+                    update_loyalties = no
+                }
+            }
+
+            every_scope_pop = {
+                limit = { religion = rel:protestant }
+
+                set_pop_wealth = {
+                    wealth_distribution = { value = 40 }
+                    update_loyalties = no
+                }
+            }
+
+            # Verify demographic equality
+
+            save_temporary_scope_value_as = {
+                name = hr_test_swedish_catholic_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = { religion = rel:catholic }
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_swedish_protestant_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = { religion = rel:protestant }
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_swedish_other_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = {
+                            NOT = {
+                                OR = {
+                                    religion = rel:hr_hellenism
+                                    religion = rel:catholic
+                                    religion = rel:protestant
+                                }
+                            }
+                        }
+
+                        add = total_size
+                    }
+                }
+            }
+
+            if = {
+                limit = {
+                    has_variable = hr_hellenism_restored
+                    hr_has_hellenic_state_religion = yes
+                    scope:hr_test_swedish_catholic_population > 0
+                    scope:hr_test_swedish_catholic_population = scope:hr_test_swedish_protestant_population
+                    scope:hr_test_swedish_other_population = 0
+                }
+
+                set_variable = hr_test_political_demographic_tie_valid
+            }
+
+            # Verify political inequality
+
+            if = {
+                limit = {
+                    OR = {
+                        AND = {
+                            political_strength_share = {
+                                religion = rel:protestant
+                                value > 0.001
+                            }
+
+                            political_strength_share = {
+                                religion = rel:catholic
+                                value <= 0.001
+                            }
+                        }
+
+                        AND = {
+                            political_strength_share = {
+                                religion = rel:protestant
+                                value > 0.01
+                            }
+
+                            political_strength_share = {
+                                religion = rel:catholic
+                                value <= 0.01
+                            }
+                        }
+
+                        AND = {
+                            political_strength_share = {
+                                religion = rel:protestant
+                                value > 0.1
+                            }
+
+                            political_strength_share = {
+                                religion = rel:catholic
+                                value <= 0.1
+                            }
+                        }
+
+                        AND = {
+                            political_strength_share = {
+                                religion = rel:protestant
+                                value > 0.5
+                            }
+
+                            political_strength_share = {
+                                religion = rel:catholic
+                                value <= 0.5
+                            }
+                        }
+                    }
+                }
+
+                set_variable = hr_test_political_strength_inequality_valid
+            }
+
+            # Act
+
+            if = {
+                limit = {
+                    var:hr_test_political_demographic_tie_valid = yes
+                    var:hr_test_political_strength_inequality_valid = yes
+                }
+
+                hr_abandon_hellenism = yes
+
+                if = {
+                    limit = {
+                        country_has_state_religion = rel:protestant
+                    }
+
+                    set_variable = hr_test_protestant_political_selection_valid
+                }
+            }
+        }
+
+        c:SPA = {
+            set_variable = { name = hr_test_spanish_demographic_tie_valid value = no }
+            set_variable = { name = hr_test_spanish_political_strength_valid value = no }
+
+            # Arrange
+
+            set_variable = hr_hellenism_restored
+
+            set_state_religion = rel:hr_hellenism
+
+            every_scope_pop = {
+                limit = {
+                    NOT = {
+                        religion = rel:hr_hellenism
+                    }
+                }
+
+                change_pop_religion = {
+                    target = rel:hr_hellenism
+                    value = 1
+                }
+            }
+
+            capital = {
+                create_pop = {
+                    culture = spanish
+                    religion = catholic
+                    pop_type = laborers
+                    size = 100000
+                }
+
+                create_pop = {
+                    culture = spanish
+                    religion = protestant
+                    pop_type = laborers
+                    size = 100000
+                }
+            }
+
+            # Establish Catholic political dominance
+
+            every_scope_pop = {
+                limit = { religion = rel:catholic }
+
+                set_pop_wealth = {
+                    wealth_distribution = { value = 40 }
+                    update_loyalties = no
+                }
+            }
+
+            every_scope_pop = {
+                limit = { religion = rel:protestant }
+
+                set_pop_wealth = {
+                    wealth_distribution = { value = 5 }
+                    update_loyalties = no
+                }
+            }
+
+            # Verify demographic equality
+
+            save_temporary_scope_value_as = {
+                name = hr_test_spanish_catholic_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = { religion = rel:catholic }
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_spanish_protestant_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = { religion = rel:protestant }
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_spanish_other_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = {
+                            NOT = {
+                                OR = {
+                                    religion = rel:hr_hellenism
+                                    religion = rel:catholic
+                                    religion = rel:protestant
+                                }
+                            }
+                        }
+
+                        add = total_size
+                    }
+                }
+            }
+
+            if = {
+                limit = {
+                    has_variable = hr_hellenism_restored
+                    hr_has_hellenic_state_religion = yes
+                    scope:hr_test_spanish_catholic_population > 0
+                    scope:hr_test_spanish_catholic_population = scope:hr_test_spanish_protestant_population
+                    scope:hr_test_spanish_other_population = 0
+                }
+
+                set_variable = hr_test_spanish_demographic_tie_valid
+            }
+
+            # Verify political inequality
+
+            if = {
+                limit = {
+                    OR = {
+                        AND = {
+                            political_strength_share = {
+                                religion = rel:catholic
+                                value > 0.001
+                            }
+
+                            political_strength_share = {
+                                religion = rel:protestant
+                                value <= 0.001
+                            }
+                        }
+
+                        AND = {
+                            political_strength_share = {
+                                religion = rel:catholic
+                                value > 0.01
+                            }
+
+                            political_strength_share = {
+                                religion = rel:protestant
+                                value <= 0.01
+                            }
+                        }
+
+                        AND = {
+                            political_strength_share = {
+                                religion = rel:catholic
+                                value > 0.1
+                            }
+
+                            political_strength_share = {
+                                religion = rel:protestant
+                                value <= 0.1
+                            }
+                        }
+
+                        AND = {
+                            political_strength_share = {
+                                religion = rel:catholic
+                                value > 0.5
+                            }
+
+                            political_strength_share = {
+                                religion = rel:protestant
+                                value <= 0.5
+                            }
+                        }
+                    }
+                }
+
+                set_variable = hr_test_spanish_political_strength_valid
+            }
+
+            # Act
+
+            if = {
+                limit = {
+                    var:hr_test_spanish_demographic_tie_valid = yes
+                    var:hr_test_spanish_political_strength_valid = yes
+                }
+
+                hr_abandon_hellenism = yes
+            }
         }
     }
 }

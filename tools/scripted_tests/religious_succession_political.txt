@@ -1,0 +1,80 @@
+﻿last_date = "1836.1.5"
+
+tests = {
+    political_succession_has_exact_demographic_tie = {
+        success = {
+            c:SWE ?= {
+                var:hr_test_political_demographic_tie_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    political_succession_has_unequal_political_strengths = {
+        success = {
+            c:SWE ?= {
+                var:hr_test_political_strength_inequality_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_breaks_demographic_tie_using_political_strength = {
+        success = {
+            c:SWE ?= {
+                var:hr_test_political_demographic_tie_valid = yes
+                var:hr_test_political_strength_inequality_valid = yes
+                var:hr_test_protestant_political_selection_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    catholic_political_succession_has_exact_demographic_tie = {
+        success = {
+            c:SPA ?= {
+                var:hr_test_spanish_demographic_tie_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    catholic_political_succession_has_unequal_political_strengths = {
+        success = {
+            c:SPA ?= {
+                var:hr_test_spanish_political_strength_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_selects_catholic_political_leader = {
+        success = {
+            c:SPA ?= {
+                var:hr_test_spanish_demographic_tie_valid = yes
+                var:hr_test_spanish_political_strength_valid = yes
+
+                country_has_state_religion = rel:catholic
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+}

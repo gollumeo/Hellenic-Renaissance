@@ -82,27 +82,209 @@ hr_abandon_hellenism = {
         }
     }
 
-    # Apply the demographically dominant alternative religion
+    # Verify that an eligible successor exists
 
-    ordered_key_in_local_variable_map = {
-        variable = hr_religious_populations
-
+    if = {
         limit = {
-            NOT = {
-                this = rel:hr_hellenism
+            has_local_variable_map = hr_religious_populations
+
+            any_key_in_local_variable_map = {
+                variable = hr_religious_populations
+
+                NOT = {
+                    this = rel:hr_hellenism
+                }
             }
         }
 
-        order_by = "local_variable_map(hr_religious_populations|this)"
+        # Identify the demographic maximum
 
-        position = 0
+        ordered_key_in_local_variable_map = {
+            variable = hr_religious_populations
 
-        check_range_bounds = no
+            limit = {
+                NOT = {
+                    this = rel:hr_hellenism
+                }
+            }
 
-        save_temporary_scope_as = hr_successor_religion
+            order_by = "local_variable_map(hr_religious_populations|this)"
+            position = 0
+            check_range_bounds = no
 
-        scope:hr_abandonment_country = {
+            save_temporary_scope_as = hr_successor_religion
+        }
+
+        save_temporary_scope_value_as = {
+            name = hr_max_population
+            value = "local_variable_map(hr_religious_populations|scope:hr_successor_religion)"
+        }
+
+        save_temporary_scope_value_as = {
+            name = hr_demographic_top_count
+            value = 0
+        }
+
+        # Count demographic leaders
+
+        every_key_in_local_variable_map = {
+            variable = hr_religious_populations
+
+            limit = {
+                NOT = {
+                    this = rel:hr_hellenism
+                }
+
+                "local_variable_map(hr_religious_populations|this)" = scope:hr_max_population
+            }
+
+            scope:hr_abandonment_country = {
+                save_temporary_scope_value_as = {
+                    name = hr_demographic_top_count
+                    value = {
+                        value = scope:hr_demographic_top_count
+                        add = 1
+                    }
+                }
+            }
+        }
+
+        # Select a unique demographic leader immediately
+
+        if = {
+            limit = {
+                scope:hr_demographic_top_count = 1
+            }
+
             set_state_religion = scope:hr_successor_religion
+        }
+        else_if = {
+            limit = {
+                scope:hr_demographic_top_count > 1
+            }
+
+            # Reset political data
+
+            if = {
+                limit = {
+                    has_local_variable_map = hr_religious_political_strengths
+                }
+
+                clear_local_variable_map = hr_religious_political_strengths
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_political_exact_count
+                value = 0
+            }
+
+            # Measure only demographic leaders
+
+            every_key_in_local_variable_map = {
+                variable = hr_religious_populations
+
+                limit = {
+                    NOT = {
+                        this = rel:hr_hellenism
+                    }
+
+                    "local_variable_map(hr_religious_populations|this)" = scope:hr_max_population
+                }
+
+                save_temporary_scope_as = hr_political_candidate
+
+                scope:hr_abandonment_country = {
+                    save_temporary_scope_value_as = {
+                        name = hr_political_lower
+                        value = 0
+                    }
+
+                    save_temporary_scope_value_as = {
+                        name = hr_political_upper
+                        value = 1
+                    }
+
+                    # Recover political strength through binary search
+
+                    while = {
+                        count = 18
+
+                        save_temporary_scope_value_as = {
+                            name = hr_political_midpoint
+                            value = {
+                                value = scope:hr_political_lower
+                                add = scope:hr_political_upper
+                                divide = 2
+                            }
+                        }
+
+                        if = {
+                            limit = {
+                                political_strength_share = {
+                                    religion = scope:hr_political_candidate
+                                    value > scope:hr_political_midpoint
+                                }
+                            }
+
+                            save_temporary_scope_value_as = {
+                                name = hr_political_lower
+                                value = scope:hr_political_midpoint
+                            }
+                        }
+                        else = {
+                            save_temporary_scope_value_as = {
+                                name = hr_political_upper
+                                value = scope:hr_political_midpoint
+                            }
+                        }
+                    }
+
+                    # Accept only engine-confirmed values
+
+                    if = {
+                        limit = {
+                            political_strength_share = {
+                                religion = scope:hr_political_candidate
+                                value = scope:hr_political_upper
+                            }
+                        }
+
+                        add_to_local_variable_map = {
+                            name = hr_religious_political_strengths
+                            key = scope:hr_political_candidate
+                            value = scope:hr_political_upper
+                        }
+
+                        save_temporary_scope_value_as = {
+                            name = hr_political_exact_count
+                            value = {
+                                value = scope:hr_political_exact_count
+                                add = 1
+                            }
+                        }
+                    }
+                }
+            }
+
+            # Select the strongest political candidate
+
+            if = {
+                limit = {
+                    scope:hr_political_exact_count = scope:hr_demographic_top_count
+                }
+
+                ordered_key_in_local_variable_map = {
+                    variable = hr_religious_political_strengths
+                    order_by = "local_variable_map(hr_religious_political_strengths|this)"
+                    position = 0
+
+                    save_temporary_scope_as = hr_political_successor
+
+                    scope:hr_abandonment_country = {
+                        set_state_religion = scope:hr_political_successor
+                    }
+                }
+            }
         }
     }
 }
