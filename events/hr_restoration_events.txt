@@ -32,11 +32,7 @@ hr_restoration.2 = {
     duration = 3
 
     trigger = {
-        hr_has_hellenic_state_religion = yes
-
-        any_scope_pop = {
-            religion = rel:orthodox
-        }
+        hr_can_display_orthodox_concerns = yes
     }
 
     option = {

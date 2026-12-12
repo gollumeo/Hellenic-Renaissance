@@ -31,12 +31,7 @@ hr_try_display_orthodox_concerns = {
     if = {
         limit = {
             has_variable = hr_orthodox_concerns_pending
-
-            hr_has_hellenic_state_religion = yes
-
-            any_scope_pop = {
-                religion = rel:orthodox
-            }
+            hr_can_display_orthodox_concerns = yes
         }
 
         remove_variable = hr_orthodox_concerns_pending
