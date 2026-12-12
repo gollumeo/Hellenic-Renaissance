@@ -4,6 +4,7 @@
         hr_test_protestant_succession_setup
         hr_test_catholic_succession_setup
         hr_test_relative_majority_succession_setup
+        hr_test_hellenic_majority_succession_setup
     }
 }
 
@@ -459,6 +460,107 @@ hr_test_relative_majority_succession_setup = {
             }
 
             # Act
+            hr_abandon_hellenism = yes
+        }
+    }
+}
+
+hr_test_hellenic_majority_succession_setup = {
+    effect = {
+        c:BEL = {
+            set_variable = {
+                name = hr_test_hellenic_majority_fixture_valid
+                value = no
+            }
+
+            # Arrange
+
+            set_variable = hr_hellenism_restored
+
+            set_state_religion = rel:hr_hellenism
+
+            every_scope_pop = {
+                limit = {
+                    religion = rel:catholic
+                }
+
+                change_pop_religion = {
+                    target = rel:hr_hellenism
+                    value = 0.8
+                }
+            }
+
+            # Measure religious populations independently
+
+            save_temporary_scope_value_as = {
+                name = hr_test_belgian_hellenic_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = {
+                            religion = rel:hr_hellenism
+                        }
+
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_belgian_catholic_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = {
+                            religion = rel:catholic
+                        }
+
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_belgian_other_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = {
+                            NOT = {
+                                OR = {
+                                    religion = rel:hr_hellenism
+                                    religion = rel:catholic
+                                }
+                            }
+                        }
+
+                        add = total_size
+                    }
+                }
+            }
+
+            # Verify demographic preconditions
+
+            if = {
+                limit = {
+                    has_variable = hr_hellenism_restored
+                    hr_has_hellenic_state_religion = yes
+
+                    scope:hr_test_belgian_catholic_population > 0
+
+                    scope:hr_test_belgian_hellenic_population > scope:hr_test_belgian_catholic_population
+
+                    scope:hr_test_belgian_catholic_population > scope:hr_test_belgian_other_population
+                }
+
+                set_variable = hr_test_hellenic_majority_fixture_valid
+            }
+
+            # Act
+
             hr_abandon_hellenism = yes
         }
     }

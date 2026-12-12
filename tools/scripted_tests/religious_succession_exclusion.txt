@@ -1,0 +1,28 @@
+﻿last_date = "1836.1.5"
+
+tests = {
+    hellenic_majority_succession_fixture_is_valid = {
+        success = {
+            c:BEL ?= {
+                var:hr_test_hellenic_majority_fixture_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_excludes_hellenic_religion = {
+        success = {
+            c:BEL ?= {
+                var:hr_test_hellenic_majority_fixture_valid = yes
+                country_has_state_religion = rel:catholic
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+}

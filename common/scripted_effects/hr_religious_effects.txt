@@ -82,10 +82,16 @@ hr_abandon_hellenism = {
         }
     }
 
-    # Apply the demographically dominant religion
+    # Apply the demographically dominant alternative religion
 
     ordered_key_in_local_variable_map = {
         variable = hr_religious_populations
+
+        limit = {
+            NOT = {
+                this = rel:hr_hellenism
+            }
+        }
 
         order_by = "local_variable_map(hr_religious_populations|this)"
 
