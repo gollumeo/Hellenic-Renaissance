@@ -1,0 +1,42 @@
+﻿last_date = "1836.1.5"
+
+tests = {
+    residual_tie_fixture_has_equal_demographic_populations = {
+        success = {
+            c:KOR ?= {
+                var:hr_test_residual_demographic_tie_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    residual_tie_fixture_has_equal_political_strengths = {
+        success = {
+            c:KOR ?= {
+                var:hr_test_residual_political_tie_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_prevents_arbitrary_selection_on_political_tie = {
+        success = {
+            c:KOR ?= {
+                var:hr_test_residual_demographic_tie_valid = yes
+                var:hr_test_residual_political_tie_valid = yes
+
+                hr_has_hellenic_state_religion = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+}

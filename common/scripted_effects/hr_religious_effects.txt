@@ -266,12 +266,14 @@ hr_abandon_hellenism = {
                 }
             }
 
-            # Select the strongest political candidate
+            # Resolve only when every political strength is confirmed
 
             if = {
                 limit = {
                     scope:hr_political_exact_count = scope:hr_demographic_top_count
                 }
+
+                # Identify the political maximum
 
                 ordered_key_in_local_variable_map = {
                     variable = hr_religious_political_strengths
@@ -279,10 +281,46 @@ hr_abandon_hellenism = {
                     position = 0
 
                     save_temporary_scope_as = hr_political_successor
+                }
+
+                save_temporary_scope_value_as = {
+                    name = hr_max_political_strength
+                    value = "local_variable_map(hr_religious_political_strengths|scope:hr_political_successor)"
+                }
+
+                save_temporary_scope_value_as = {
+                    name = hr_political_top_count
+                    value = 0
+                }
+
+                # Count political leaders
+
+                every_key_in_local_variable_map = {
+                    variable = hr_religious_political_strengths
+
+                    limit = {
+                        "local_variable_map(hr_religious_political_strengths|this)" = scope:hr_max_political_strength
+                    }
 
                     scope:hr_abandonment_country = {
-                        set_state_religion = scope:hr_political_successor
+                        save_temporary_scope_value_as = {
+                            name = hr_political_top_count
+                            value = {
+                                value = scope:hr_political_top_count
+                                add = 1
+                            }
+                        }
                     }
+                }
+
+                # Select only a unique political leader
+
+                if = {
+                    limit = {
+                        scope:hr_political_top_count = 1
+                    }
+
+                    set_state_religion = scope:hr_political_successor
                 }
             }
         }
