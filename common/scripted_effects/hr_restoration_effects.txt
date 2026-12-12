@@ -1,4 +1,33 @@
-﻿hr_try_display_orthodox_concerns = {
+﻿hr_schedule_orthodox_concerns = {
+    random_list = {
+        25 = {
+            trigger_event = {
+                id = hr_restoration.3
+                days = 30
+            }
+        }
+        25 = {
+            trigger_event = {
+                id = hr_restoration.3
+                days = 45
+            }
+        }
+        25 = {
+            trigger_event = {
+                id = hr_restoration.3
+                days = 60
+            }
+        }
+        25 = {
+            trigger_event = {
+                id = hr_restoration.3
+                days = 90
+            }
+        }
+    }
+}
+
+hr_try_display_orthodox_concerns = {
     if = {
         limit = {
             has_variable = hr_orthodox_concerns_pending
