@@ -1,4 +1,4 @@
-param([switch]$Full)
+﻿param([switch]$Full)
 
 & {
     $game = 'C:\Program Files (x86)\Steam\steamapps\common\Victoria 3'
@@ -12,12 +12,25 @@ param([switch]$Full)
     $lastXmlRejection = $null
     $textReport = @()
     $expectedNonPass = @{}
+    $fixtureSource = Join-Path $PSScriptRoot 'tests\fixtures\religious_succession_on_actions.txt'
+    $fixtureTarget = Join-Path $PSScriptRoot 'common\on_actions\hr_test_religious_succession_on_actions.txt'
+    $fixtureStaged = $false
 
     if (Get-Process -Name victoria3 -ErrorAction SilentlyContinue) {
         throw 'Victoria 3 is already running'
     }
 
+    if (Test-Path -LiteralPath $fixtureTarget) {
+        throw 'Test fixture already exists in common/on_actions; inspect and remove it before running tests'
+    }
+    if (-not (Test-Path -LiteralPath $fixtureSource -PathType Leaf)) {
+        throw 'Test fixture source is missing'
+    }
+
     try {
+        $fixtureStaged = $true
+        Copy-Item -LiteralPath $fixtureSource -Destination $fixtureTarget -ErrorAction Stop
+
         foreach ($file in $vanillaSuites) {
             Rename-Item -LiteralPath (Join-Path $tests $file) `
                 -NewName "$file.disabled" -ErrorAction Stop
@@ -133,11 +146,19 @@ param([switch]$Full)
             }
         }
         finally {
-            foreach ($file in $renamed) {
-                Rename-Item -LiteralPath (Join-Path $tests "$file.disabled") `
-                    -NewName $file -ErrorAction Stop
+            try {
+                foreach ($file in $renamed) {
+                    Rename-Item -LiteralPath (Join-Path $tests "$file.disabled") `
+                        -NewName $file -ErrorAction Stop
+                }
+                Write-Output "Vanilla suites restored: $($renamed.Count)"
             }
-            Write-Output "Vanilla suites restored: $($renamed.Count)"
+            finally {
+                if ($fixtureStaged -and (Test-Path -LiteralPath $fixtureTarget)) {
+                    Remove-Item -LiteralPath $fixtureTarget -ErrorAction Stop
+                    Write-Output 'Test fixture removed.'
+                }
+            }
         }
     }
 

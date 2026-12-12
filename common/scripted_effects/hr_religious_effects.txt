@@ -14,3 +14,7 @@
         }
     }
 }
+
+hr_abandon_hellenism = {
+    set_state_religion = rel:orthodox
+}

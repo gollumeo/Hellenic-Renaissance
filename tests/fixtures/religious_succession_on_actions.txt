@@ -1,0 +1,71 @@
+﻿on_game_started = {
+    on_actions = {
+        hr_test_religious_succession_setup
+    }
+}
+
+hr_test_religious_succession_setup = {
+    effect = {
+        c:GRE = {
+            set_variable = {
+                name = hr_test_abandon_hellenism_fixture_valid
+                value = no
+            }
+
+            # Arrange
+
+            set_variable = hr_hellenism_restored
+
+            set_state_religion = rel:hr_hellenism
+
+            save_temporary_scope_value_as = {
+                name = hr_test_total_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_orthodox_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = {
+                            religion = rel:orthodox
+                        }
+
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_half_population
+                value = {
+                    value = scope:hr_test_total_population
+                    divide = 2
+                }
+            }
+
+            if = {
+                limit = {
+                    has_variable = hr_hellenism_restored
+                    hr_has_hellenic_state_religion = yes
+                    scope:hr_test_total_population > 0
+                    scope:hr_test_orthodox_population > scope:hr_test_half_population
+                }
+
+                set_variable = hr_test_abandon_hellenism_fixture_valid
+            }
+
+            # Act
+
+            hr_abandon_hellenism = yes
+        }
+    }
+}
