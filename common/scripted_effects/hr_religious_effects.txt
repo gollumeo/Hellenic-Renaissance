@@ -322,6 +322,30 @@ hr_abandon_hellenism = {
 
                     set_state_religion = scope:hr_political_successor
                 }
+                else_if = {
+                    limit = {
+                        scope:hr_political_top_count > 1
+                    }
+
+                    # Preserve tied political leaders for a deferred choice
+
+                    every_key_in_local_variable_map = {
+                        variable = hr_religious_political_strengths
+
+                        limit = {
+                            "local_variable_map(hr_religious_political_strengths|this)" = scope:hr_max_political_strength
+                        }
+
+                        save_temporary_scope_as = hr_pending_religious_successor
+
+                        scope:hr_abandonment_country = {
+                            add_to_variable_list = {
+                                name = hr_pending_religious_successors
+                                target = scope:hr_pending_religious_successor
+                            }
+                        }
+                    }
+                }
             }
         }
     }
