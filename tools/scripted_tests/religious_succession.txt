@@ -70,4 +70,29 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    catholic_succession_fixture_is_valid = {
+        success = {
+            c:FRA ?= {
+                var:hr_test_catholic_succession_fixture_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_selects_catholicism_when_demographically_dominant = {
+        success = {
+            c:FRA ?= {
+                var:hr_test_catholic_succession_fixture_valid = yes
+                country_has_state_religion = rel:catholic
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }
