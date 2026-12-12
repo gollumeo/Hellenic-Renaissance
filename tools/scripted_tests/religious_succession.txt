@@ -25,4 +25,24 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    abandoning_hellenism_preserves_religious_populations = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_abandon_hellenism_fixture_valid = yes
+
+                var:hr_test_hellenic_before_abandonment > 0
+
+                var:hr_test_hellenic_after_abandonment = var:hr_test_hellenic_before_abandonment
+
+                var:hr_test_orthodox_after_abandonment = var:hr_test_orthodox_before_abandonment
+
+                var:hr_test_population_after_abandonment = var:hr_test_population_before_abandonment
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }

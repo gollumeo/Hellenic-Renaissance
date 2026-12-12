@@ -18,8 +18,10 @@ hr_test_religious_succession_setup = {
 
             set_state_religion = rel:hr_hellenism
 
-            save_temporary_scope_value_as = {
-                name = hr_test_total_population
+            hr_convert_initial_believers = yes
+
+            set_variable = {
+                name = hr_test_population_before_abandonment
                 value = {
                     value = 0
 
@@ -29,8 +31,8 @@ hr_test_religious_succession_setup = {
                 }
             }
 
-            save_temporary_scope_value_as = {
-                name = hr_test_orthodox_population
+            set_variable = {
+                name = hr_test_orthodox_before_abandonment
                 value = {
                     value = 0
 
@@ -44,10 +46,25 @@ hr_test_religious_succession_setup = {
                 }
             }
 
+            set_variable = {
+                name = hr_test_hellenic_before_abandonment
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = {
+                            religion = rel:hr_hellenism
+                        }
+
+                        add = total_size
+                    }
+                }
+            }
+
             save_temporary_scope_value_as = {
                 name = hr_test_half_population
                 value = {
-                    value = scope:hr_test_total_population
+                    value = var:hr_test_population_before_abandonment
                     divide = 2
                 }
             }
@@ -56,8 +73,9 @@ hr_test_religious_succession_setup = {
                 limit = {
                     has_variable = hr_hellenism_restored
                     hr_has_hellenic_state_religion = yes
-                    scope:hr_test_total_population > 0
-                    scope:hr_test_orthodox_population > scope:hr_test_half_population
+                    var:hr_test_population_before_abandonment > 0
+                    var:hr_test_hellenic_before_abandonment > 0
+                    var:hr_test_orthodox_before_abandonment > scope:hr_test_half_population
                 }
 
                 set_variable = hr_test_abandon_hellenism_fixture_valid
@@ -66,6 +84,49 @@ hr_test_religious_succession_setup = {
             # Act
 
             hr_abandon_hellenism = yes
+
+            # Capture immediate post-abandonment populations
+
+            set_variable = {
+                name = hr_test_population_after_abandonment
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        add = total_size
+                    }
+                }
+            }
+
+            set_variable = {
+                name = hr_test_orthodox_after_abandonment
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = {
+                            religion = rel:orthodox
+                        }
+
+                        add = total_size
+                    }
+                }
+            }
+
+            set_variable = {
+                name = hr_test_hellenic_after_abandonment
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = {
+                            religion = rel:hr_hellenism
+                        }
+
+                        add = total_size
+                    }
+                }
+            }
         }
     }
 }
