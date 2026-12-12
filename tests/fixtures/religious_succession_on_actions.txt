@@ -3,6 +3,7 @@
         hr_test_religious_succession_setup
         hr_test_protestant_succession_setup
         hr_test_catholic_succession_setup
+        hr_test_relative_majority_succession_setup
     }
 }
 
@@ -264,6 +265,200 @@ hr_test_catholic_succession_setup = {
 
             # Act
 
+            hr_abandon_hellenism = yes
+        }
+    }
+}
+
+hr_test_relative_majority_succession_setup = {
+    effect = {
+        c:POR = {
+            set_variable = { name = hr_test_relative_majority_fixture_valid value = no }
+
+            # Arrange
+            set_variable = hr_hellenism_restored
+            set_state_religion = rel:hr_hellenism
+
+            every_scope_pop = {
+                limit = { religion = rel:catholic }
+                change_pop_religion = { target = rel:protestant value = 0.4 }
+            }
+
+            every_scope_pop = {
+                limit = { religion = rel:catholic }
+                change_pop_religion = { target = rel:orthodox value = 0.4 }
+            }
+
+            # Measure religious populations directly, including all other religions.
+            save_temporary_scope_value_as = {
+                name = hr_test_portuguese_total_population
+                value = {
+                    value = 0
+                    every_scope_pop = { add = total_size }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_portuguese_protestant_population
+                value = {
+                    value = 0
+                    every_scope_pop = {
+                        limit = { religion = rel:protestant }
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_portuguese_catholic_population
+                value = {
+                    value = 0
+                    every_scope_pop = {
+                        limit = { religion = rel:catholic }
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_portuguese_orthodox_population
+                value = {
+                    value = 0
+                    every_scope_pop = {
+                        limit = { religion = rel:orthodox }
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_portuguese_other_population
+                value = {
+                    value = 0
+
+                    every_scope_pop = {
+                        limit = {
+                            NOT = {
+                                OR = {
+                                    religion = rel:protestant
+                                    religion = rel:catholic
+                                    religion = rel:orthodox
+                                }
+                            }
+                        }
+
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_portuguese_half_population
+                value = {
+                    value = scope:hr_test_portuguese_total_population
+                    divide = 2
+                }
+            }
+
+            # Cross-check the independent population measurements.
+            save_temporary_scope_value_as = {
+                name = hr_test_por_partition_total
+                value = {
+                    value = scope:hr_test_portuguese_protestant_population
+                    add = scope:hr_test_portuguese_catholic_population
+                    add = scope:hr_test_portuguese_orthodox_population
+                    add = scope:hr_test_portuguese_other_population
+                }
+            }
+
+            # Compare each remaining religion separately, not their combined population.
+            # The map only tracks which religions were checked; it stores no population totals.
+            set_variable = { name = hr_test_por_no_other_religion_matches_protestants value = yes }
+
+            if = {
+                limit = { has_local_variable_map = hr_test_por_checked_religions }
+                clear_local_variable_map = hr_test_por_checked_religions
+            }
+
+            add_to_local_variable_map = {
+                name = hr_test_por_checked_religions
+                key = rel:protestant
+                value = 1
+            }
+
+            save_temporary_scope_as = hr_test_por_country
+
+            every_scope_pop = {
+                limit = {
+                    NOT = {
+                        OR = {
+                            religion = rel:protestant
+                            religion = rel:catholic
+                            religion = rel:orthodox
+                        }
+                    }
+                }
+
+                religion = {
+                    save_temporary_scope_as = hr_test_por_other_religion
+                }
+
+                scope:hr_test_por_country = {
+                    if = {
+                        limit = {
+                            NOT = {
+                                is_key_in_local_variable_map = {
+                                    name = hr_test_por_checked_religions
+                                    target = scope:hr_test_por_other_religion
+                                }
+                            }
+                        }
+
+                        add_to_local_variable_map = {
+                            name = hr_test_por_checked_religions
+                            key = scope:hr_test_por_other_religion
+                            value = 1
+                        }
+
+                        save_temporary_scope_value_as = {
+                            name = hr_test_por_other_religion_population
+                            value = {
+                                value = 0
+                                every_scope_pop = {
+                                    limit = { religion = scope:hr_test_por_other_religion }
+                                    add = total_size
+                                }
+                            }
+                        }
+
+                        if = {
+                            limit = {
+                                scope:hr_test_por_other_religion_population >= scope:hr_test_portuguese_protestant_population
+                            }
+                            set_variable = { name = hr_test_por_no_other_religion_matches_protestants value = no }
+                        }
+                    }
+                }
+            }
+
+            # Verify a unique relative majority.
+            if = {
+                limit = {
+                    has_variable = hr_hellenism_restored
+                    hr_has_hellenic_state_religion = yes
+                    scope:hr_test_portuguese_total_population > 0
+                    scope:hr_test_portuguese_catholic_population > 0
+                    scope:hr_test_portuguese_orthodox_population > 0
+                    scope:hr_test_portuguese_protestant_population < scope:hr_test_portuguese_half_population
+                    scope:hr_test_portuguese_protestant_population > scope:hr_test_portuguese_catholic_population
+                    scope:hr_test_portuguese_protestant_population > scope:hr_test_portuguese_orthodox_population
+                    scope:hr_test_por_partition_total = scope:hr_test_portuguese_total_population
+                    var:hr_test_por_no_other_religion_matches_protestants = yes
+                }
+                set_variable = hr_test_relative_majority_fixture_valid
+            }
+
+            # Act
             hr_abandon_hellenism = yes
         }
     }
