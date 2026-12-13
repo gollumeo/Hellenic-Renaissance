@@ -389,5 +389,17 @@ hr_prepare_religious_succession_page = {
                 value = 2
             }
         }
+        else_if = {
+            limit = {
+                scope:hr_religious_succession_page_size = 2
+            }
+
+            save_scope_as = hr_religious_succession_page_c
+
+            save_scope_value_as = {
+                name = hr_religious_succession_page_size
+                value = 3
+            }
+        }
     }
 }
