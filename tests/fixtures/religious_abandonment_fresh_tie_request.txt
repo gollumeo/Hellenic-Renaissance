@@ -1,0 +1,129 @@
+﻿hr_test_fresh_tied_abandonment_request_setup = {
+    effect = {
+        c:GRE = {
+            set_variable = { name = hr_test_fresh_tie_fixture_valid value = no }
+            set_variable = { name = hr_test_fresh_tie_pending_created value = no }
+            set_variable = { name = hr_test_fresh_tie_event_delivered value = no }
+
+            # Run after the existing Greek algorithm scenario. Do not mask its failure.
+            if = {
+                limit = {
+                    country_has_state_religion = rel:orthodox
+                    has_variable = hr_hellenism_restored
+                    NOT = { has_variable_list = hr_pending_religious_successors }
+                    NOT = { has_variable = hr_religious_succession_page_offset }
+                }
+
+                # Arrange a real demographic and political tie, not a seeded list.
+                set_state_religion = rel:hr_hellenism
+                every_scope_pop = {
+                    limit = { NOT = { religion = rel:hr_hellenism } }
+                    change_pop_religion = { target = rel:hr_hellenism value = 1 }
+                }
+                capital = {
+                    create_pop = {
+                        culture = greek
+                        religion = catholic
+                        pop_type = laborers
+                        size = 100000
+                    }
+                    create_pop = {
+                        culture = greek
+                        religion = protestant
+                        pop_type = laborers
+                        size = 100000
+                    }
+                }
+
+                save_temporary_scope_value_as = {
+                    name = hr_test_fresh_tie_catholic_population
+                    value = {
+                        value = 0
+                        every_scope_pop = {
+                            limit = { religion = rel:catholic }
+                            add = total_size
+                        }
+                    }
+                }
+                save_temporary_scope_value_as = {
+                    name = hr_test_fresh_tie_protestant_population
+                    value = {
+                        value = 0
+                        every_scope_pop = {
+                            limit = { religion = rel:protestant }
+                            add = total_size
+                        }
+                    }
+                }
+
+                if = {
+                    limit = {
+                        hr_has_hellenic_state_religion = yes
+                        has_variable = hr_hellenism_restored
+                        scope:hr_test_fresh_tie_catholic_population > 0
+                        scope:hr_test_fresh_tie_catholic_population = scope:hr_test_fresh_tie_protestant_population
+                        NOT = {
+                            any_scope_pop = {
+                                NOT = {
+                                    OR = {
+                                        religion = rel:hr_hellenism
+                                        religion = rel:catholic
+                                        religion = rel:protestant
+                                    }
+                                }
+                            }
+                        }
+                        political_strength_share = { religion = rel:catholic value = 0 }
+                        political_strength_share = { religion = rel:protestant value = 0 }
+                        NOT = { has_variable_list = hr_pending_religious_successors }
+                        NOT = { has_variable = hr_religious_succession_page_offset }
+                    }
+                    set_variable = { name = hr_test_fresh_tie_fixture_valid value = yes }
+                    save_temporary_scope_value_as = {
+                        name = hr_test_fresh_tie_events_before_request
+                        value = num_pending_events
+                    }
+
+                    # Act.
+                    hr_request_hellenism_abandonment = yes
+
+                    if = {
+                        limit = { num_pending_events > scope:hr_test_fresh_tie_events_before_request }
+                        set_variable = { name = hr_test_fresh_tie_event_delivered value = yes }
+                    }
+
+                    # Assert that the request really created a pending succession.
+                    if = {
+                        limit = {
+                            hr_has_hellenic_state_religion = yes
+                            has_variable = hr_hellenism_restored
+                            has_variable_list = hr_pending_religious_successors
+                            is_target_in_variable_list = { name = hr_pending_religious_successors target = rel:catholic }
+                            is_target_in_variable_list = { name = hr_pending_religious_successors target = rel:protestant }
+                            any_in_list = { variable = hr_pending_religious_successors count = 2 always = yes }
+                            NOT = { any_in_list = { variable = hr_pending_religious_successors count = 3 always = yes } }
+                            trigger_if = {
+                                limit = { has_variable = hr_religious_succession_page_offset }
+                                var:hr_religious_succession_page_offset = 0
+                            }
+                            trigger_else = { always = no }
+                        }
+                        set_variable = { name = hr_test_fresh_tie_pending_created value = yes }
+                    }
+                }
+
+                # Restore the observed pre-state religion, not the result of a failed earlier test.
+                # No subsequent Greek scenario relies on the changed populations.
+                if = {
+                    limit = { has_variable_list = hr_pending_religious_successors }
+                    clear_variable_list = hr_pending_religious_successors
+                }
+                if = {
+                    limit = { has_variable = hr_religious_succession_page_offset }
+                    remove_variable = hr_religious_succession_page_offset
+                }
+                set_state_religion = rel:orthodox
+            }
+        }
+    }
+}

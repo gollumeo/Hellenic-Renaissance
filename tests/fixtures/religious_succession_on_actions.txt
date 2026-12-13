@@ -24,5 +24,7 @@
         hr_test_ineligible_religious_successor_setup
         hr_test_no_eligible_religious_successor_setup
         hr_test_succession_event_delivery_setup
+        # GRE: destructive demographic scenario last; previous assertions are captured.
+        hr_test_fresh_tied_abandonment_request_setup
     }
 }

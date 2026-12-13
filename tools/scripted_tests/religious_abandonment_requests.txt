@@ -65,4 +65,43 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    fresh_tied_abandonment_request_fixture_is_valid = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_fresh_tie_fixture_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    fresh_tied_abandonment_request_creates_pending_succession = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_fresh_tie_fixture_valid = yes
+                var:hr_test_fresh_tie_pending_created = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    fresh_tied_abandonment_request_opens_succession_event = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_fresh_tie_fixture_valid = yes
+                var:hr_test_fresh_tie_pending_created = yes
+                var:hr_test_fresh_tie_event_delivered = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }

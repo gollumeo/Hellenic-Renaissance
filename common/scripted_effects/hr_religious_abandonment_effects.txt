@@ -6,6 +6,16 @@
 
         if = {
             limit = {
+                NOT = {
+                    has_variable_list = hr_pending_religious_successors
+                }
+            }
+
+            hr_abandon_hellenism = yes
+        }
+
+        if = {
+            limit = {
                 has_variable_list = hr_pending_religious_successors
             }
 
@@ -13,9 +23,6 @@
                 id = hr_religious_succession.1
                 popup = yes
             }
-        }
-        else = {
-            hr_abandon_hellenism = yes
         }
     }
 }
