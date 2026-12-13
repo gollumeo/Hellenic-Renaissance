@@ -11,6 +11,7 @@
         hr_test_religious_succession_three_candidate_page_setup
         hr_test_religious_succession_four_candidate_page_setup
         hr_test_explicit_religious_selection_setup
+        hr_test_ineligible_religious_successor_setup
     }
 }
 
@@ -1679,6 +1680,78 @@ hr_test_explicit_religious_selection_setup = {
                         value = yes
                     }
                 }
+            }
+        }
+    }
+}
+
+hr_test_ineligible_religious_successor_setup = {
+    effect = {
+        c:BAV = {
+            set_variable = {
+                name = hr_test_ineligible_successor_fixture_valid
+                value = no
+            }
+
+            # Arrange a pending religious succession.
+
+            set_variable = hr_hellenism_restored
+            set_state_religion = rel:hr_hellenism
+
+            set_variable = {
+                name = hr_religious_succession_page_offset
+                value = 0
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:catholic
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:protestant
+            }
+
+            # Select a religion outside the eligible candidates.
+
+            rel:orthodox = {
+                save_scope_as = hr_selected_religious_successor
+            }
+
+            # Validate the initial state independently.
+
+            if = {
+                limit = {
+                    hr_has_hellenic_state_religion = yes
+                    has_variable = hr_hellenism_restored
+
+                    var:hr_religious_succession_page_offset = 0
+
+                    is_target_in_variable_list = {
+                        name = hr_pending_religious_successors
+                        target = rel:catholic
+                    }
+
+                    is_target_in_variable_list = {
+                        name = hr_pending_religious_successors
+                        target = rel:protestant
+                    }
+
+                    NOT = {
+                        is_target_in_variable_list = {
+                            name = hr_pending_religious_successors
+                            target = scope:hr_selected_religious_successor
+                        }
+                    }
+                }
+
+                set_variable = {
+                    name = hr_test_ineligible_successor_fixture_valid
+                    value = yes
+                }
+
+                hr_apply_religious_successor = yes
             }
         }
     }

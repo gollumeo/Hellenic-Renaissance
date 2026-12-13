@@ -480,9 +480,18 @@ hr_retreat_religious_succession_page = {
 }
 
 hr_apply_religious_successor = {
-    set_state_religion = scope:hr_selected_religious_successor
+    if = {
+        limit = {
+            is_target_in_variable_list = {
+                name = hr_pending_religious_successors
+                target = scope:hr_selected_religious_successor
+            }
+        }
 
-    clear_variable_list = hr_pending_religious_successors
+        set_state_religion = scope:hr_selected_religious_successor
 
-    remove_variable = hr_religious_succession_page_offset
+        clear_variable_list = hr_pending_religious_successors
+
+        remove_variable = hr_religious_succession_page_offset
+    }
 }
