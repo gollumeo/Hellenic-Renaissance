@@ -39,4 +39,16 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    four_pending_religious_candidates_require_pagination = {
+        success = {
+            c:DEN ?= {
+                var:hr_test_religious_succession_next_page_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }

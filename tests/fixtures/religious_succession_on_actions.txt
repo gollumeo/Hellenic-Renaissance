@@ -9,6 +9,7 @@
         hr_test_residual_political_tie_setup
         hr_test_religious_succession_page_setup
         hr_test_religious_succession_three_candidate_page_setup
+        hr_test_religious_succession_four_candidate_page_setup
     }
 }
 
@@ -1262,6 +1263,61 @@ hr_test_religious_succession_three_candidate_page_setup = {
 
                 set_variable = {
                     name = hr_test_religious_succession_no_next_page_valid
+                    value = yes
+                }
+            }
+        }
+    }
+}
+
+hr_test_religious_succession_four_candidate_page_setup = {
+    effect = {
+        c:DEN = {
+            set_variable = {
+                name = hr_test_religious_succession_next_page_valid
+                value = no
+            }
+
+            set_variable = {
+                name = hr_religious_succession_page_offset
+                value = 0
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:catholic
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:protestant
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:orthodox
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:sunni
+            }
+
+            save_scope_value_as = {
+                name = hr_religious_succession_has_next_page
+                value = 0
+            }
+
+            hr_prepare_religious_succession_page = yes
+
+            if = {
+                limit = {
+                    scope:hr_religious_succession_page_size = 3
+                    scope:hr_religious_succession_has_next_page = 1
+                }
+
+                set_variable = {
+                    name = hr_test_religious_succession_next_page_valid
                     value = yes
                 }
             }

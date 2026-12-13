@@ -400,5 +400,11 @@ hr_prepare_religious_succession_page = {
                 value = 3
             }
         }
+        else = {
+            save_scope_value_as = {
+                name = hr_religious_succession_has_next_page
+                value = 1
+            }
+        }
     }
 }
