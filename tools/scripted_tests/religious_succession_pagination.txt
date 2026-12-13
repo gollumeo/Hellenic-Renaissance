@@ -51,4 +51,17 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    navigating_to_next_religious_succession_page_exposes_remaining_candidate = {
+        success = {
+            c:DEN ?= {
+                var:hr_test_religious_succession_next_page_valid = yes
+                var:hr_test_religious_succession_forward_navigation_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }
