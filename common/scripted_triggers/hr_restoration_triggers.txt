@@ -1,0 +1,7 @@
+﻿hr_can_display_orthodox_concerns = {
+    hr_has_hellenic_state_religion = yes
+
+    any_scope_pop = {
+        religion = rel:orthodox
+    }
+}

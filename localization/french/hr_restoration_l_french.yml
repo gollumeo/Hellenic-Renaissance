@@ -1,0 +1,11 @@
+﻿l_french:
+ hr_restore_hellenism: "Restaurer l'hellénisme"
+ hr_restore_hellenism_desc: "La redécouverte de nos traditions antiques ouvre la voie à une renaissance spirituelle et intellectuelle de la civilisation hellénique."
+ hr_initial_conversion_tt: "#P [SCOPE.GetRootScope.ScriptValue('hr_initial_conversion_rate')|%0]#! (#bold [SCOPE.GetRootScope.ScriptValue('hr_initial_conversion_count')|K0]#! @population!) de la population orthodoxe de Grèce suivront la religion $hr_hellenism$."
+ hr_restoration.1.t: "Le retour des Olympiens"
+ hr_restoration.1.d: "Après des siècles de silence, les dieux de l'Olympe retrouvent leur place dans la vie spirituelle de la Grèce. Dans les universités et les cercles savants, cette renaissance est célébrée comme la redécouverte d'un héritage longtemps oublié. Les premiers fidèles renouent avec les rites antiques, tandis que le clergé se réorganise autour des idéaux de sagesse, de connaissance et de vertu."
+ hr_restoration.1.f: "Pourtant, la majorité du peuple demeure attachée à la foi orthodoxe. La proclamation d'une nouvelle religion d'État ne saurait, à elle seule, effacer des siècles de traditions.\n\nUne nouvelle page de l'histoire hellénique s'ouvre. Il appartient désormais à la Grèce de l'écrire."
+ hr_restoration.1.a: "Que l'Olympe guide notre renaissance."
+ hr_restoration.2.t: "Les sanctuaires de l'ancienne foi"
+ hr_restoration.2.d: "Depuis la proclamation de l'hellénisme, l'inquiétude grandit au sein des communautés orthodoxes. Des représentants de l'ancien clergé sollicitent le gouvernement afin d'obtenir des garanties quant à la préservation de leurs églises, de leurs monastères et de leurs traditions religieuses."
+ hr_restoration.2.a: "Nous devons entendre leurs revendications."
