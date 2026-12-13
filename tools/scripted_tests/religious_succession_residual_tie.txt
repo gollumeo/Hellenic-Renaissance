@@ -78,4 +78,33 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    pending_religious_selection_starts_at_first_page = {
+        success = {
+            c:KOR ?= {
+                var:hr_test_residual_demographic_tie_valid = yes
+                var:hr_test_residual_political_tie_valid = yes
+
+                country_has_state_religion = rel:hr_hellenism
+
+                has_variable_list = hr_pending_religious_successors
+
+                trigger_if = {
+                    limit = {
+                        has_variable = hr_religious_succession_page_offset
+                    }
+
+                    var:hr_religious_succession_page_offset = 0
+                }
+
+                trigger_else = {
+                    always = no
+                }
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }

@@ -329,6 +329,11 @@ hr_abandon_hellenism = {
 
                     # Preserve tied political leaders for a deferred choice
 
+                    set_variable = {
+                        name = hr_religious_succession_page_offset
+                        value = 0
+                    }
+
                     every_key_in_local_variable_map = {
                         variable = hr_religious_political_strengths
 
