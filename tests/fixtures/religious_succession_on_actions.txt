@@ -170,6 +170,42 @@ hr_test_religious_succession_setup = {
                 set_variable = hr_hellenism_restored
             }
 
+            set_variable = {
+                name = hr_test_abandonment_request_applied
+                value = no
+            }
+
+            if = {
+                limit = {
+                    var:hr_test_abandonment_eligibility_fixture_valid = yes
+                }
+
+                hr_request_hellenism_abandonment = yes
+
+                if = {
+                    limit = {
+                        country_has_state_religion = rel:orthodox
+                        has_variable = hr_hellenism_restored
+
+                        NOT = {
+                            has_variable_list = hr_pending_religious_successors
+                        }
+
+                        NOT = {
+                            has_variable = hr_religious_succession_page_offset
+                        }
+                    }
+
+                    set_variable = {
+                        name = hr_test_abandonment_request_applied
+                        value = yes
+                    }
+                }
+
+                # Restore the initial state for the existing algorithm tests.
+                set_state_religion = rel:hr_hellenism
+            }
+
             hr_abandon_hellenism = yes
 
             # Capture immediate post-abandonment populations
@@ -324,6 +360,42 @@ hr_test_protestant_succession_setup = {
                         value = yes
                     }
                 }
+            }
+
+            set_variable = {
+                name = hr_test_foreign_abandonment_request_preserved_state
+                value = no
+            }
+
+            if = {
+                limit = {
+                    var:hr_test_foreign_abandonment_fixture_valid = yes
+                }
+
+                hr_request_hellenism_abandonment = yes
+
+                if = {
+                    limit = {
+                        hr_has_hellenic_state_religion = yes
+                        has_variable = hr_hellenism_restored
+
+                        NOT = {
+                            has_variable_list = hr_pending_religious_successors
+                        }
+
+                        NOT = {
+                            has_variable = hr_religious_succession_page_offset
+                        }
+                    }
+
+                    set_variable = {
+                        name = hr_test_foreign_abandonment_request_preserved_state
+                        value = yes
+                    }
+                }
+
+                # Restore the initial state for the existing algorithm tests.
+                set_state_religion = rel:hr_hellenism
             }
 
             hr_abandon_hellenism = yes

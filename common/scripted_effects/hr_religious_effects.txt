@@ -495,3 +495,13 @@ hr_apply_religious_successor = {
         remove_variable = hr_religious_succession_page_offset
     }
 }
+
+hr_request_hellenism_abandonment = {
+    if = {
+        limit = {
+            hr_can_abandon_hellenism = yes
+        }
+
+        hr_abandon_hellenism = yes
+    }
+}

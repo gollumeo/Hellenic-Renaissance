@@ -120,4 +120,30 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    eligible_abandonment_request_applies_religious_successor = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_abandonment_eligibility_fixture_valid = yes
+                var:hr_test_abandonment_request_applied = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    ineligible_abandonment_request_preserves_religious_state = {
+        success = {
+            c:PRU ?= {
+                var:hr_test_foreign_abandonment_fixture_valid = yes
+                var:hr_test_foreign_abandonment_request_preserved_state = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }
