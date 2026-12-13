@@ -95,4 +95,29 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    greek_religious_abandonment_fixture_is_valid = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_abandonment_eligibility_fixture_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    restored_hellenic_greece_can_abandon_hellenism = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_abandonment_eligibility_fixture_valid = yes
+                var:hr_test_abandonment_eligible = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }

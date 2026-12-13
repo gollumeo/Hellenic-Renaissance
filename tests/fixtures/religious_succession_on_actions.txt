@@ -95,6 +95,49 @@ hr_test_religious_succession_setup = {
 
             # Act
 
+            set_variable = {
+                name = hr_test_abandonment_eligibility_fixture_valid
+                value = no
+            }
+
+            set_variable = {
+                name = hr_test_abandonment_eligible
+                value = no
+            }
+
+            if = {
+                limit = {
+                    hr_has_hellenic_state_religion = yes
+                    has_variable = hr_hellenism_restored
+
+                    any_scope_pop = {
+                        NOT = {
+                            religion = rel:hr_hellenism
+                        }
+                    }
+
+                    NOT = {
+                        has_variable_list = hr_pending_religious_successors
+                    }
+                }
+
+                set_variable = {
+                    name = hr_test_abandonment_eligibility_fixture_valid
+                    value = yes
+                }
+
+                if = {
+                    limit = {
+                        hr_can_abandon_hellenism = yes
+                    }
+
+                    set_variable = {
+                        name = hr_test_abandonment_eligible
+                        value = yes
+                    }
+                }
+            }
+
             hr_abandon_hellenism = yes
 
             # Capture immediate post-abandonment populations
