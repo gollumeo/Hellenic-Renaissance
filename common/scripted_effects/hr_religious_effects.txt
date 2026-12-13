@@ -375,6 +375,22 @@ hr_prepare_religious_succession_page = {
     }
 
     save_scope_value_as = {
+        name = hr_religious_succession_has_previous_page
+        value = 0
+    }
+
+    if = {
+        limit = {
+            scope:hr_religious_succession_offset > 0
+        }
+
+        save_scope_value_as = {
+            name = hr_religious_succession_has_previous_page
+            value = 1
+        }
+    }
+
+    save_scope_value_as = {
         name = hr_religious_succession_page_size
         value = 0
     }
@@ -453,5 +469,12 @@ hr_advance_religious_succession_page = {
     change_variable = {
         name = hr_religious_succession_page_offset
         add = 3
+    }
+}
+
+hr_retreat_religious_succession_page = {
+    change_variable = {
+        name = hr_religious_succession_page_offset
+        subtract = 3
     }
 }
