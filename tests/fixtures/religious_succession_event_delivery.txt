@@ -1,0 +1,49 @@
+﻿hr_test_succession_event_delivery_setup = {
+    effect = {
+        c:AUS = {
+            set_variable = {
+                name = hr_test_succession_event_delivery_observable
+                value = no
+            }
+
+            set_state_religion = rel:hr_hellenism
+            set_variable = hr_hellenism_restored
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:catholic
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:protestant
+            }
+
+            set_variable = {
+                name = hr_religious_succession_page_offset
+                value = 0
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_pending_events_before_direct_delivery
+                value = num_pending_events
+            }
+
+            trigger_event = {
+                id = hr_religious_succession.1
+                popup = yes
+            }
+
+            if = {
+                limit = {
+                    num_pending_events > scope:hr_test_pending_events_before_direct_delivery
+                }
+
+                set_variable = {
+                    name = hr_test_succession_event_delivery_observable
+                    value = yes
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,167 @@
+﻿hr_test_explicit_religious_selection_setup = {
+    effect = {
+        c:NET = {
+            set_variable = {
+                name = hr_test_religious_selection_fixture_valid
+                value = no
+            }
+
+            set_variable = {
+                name = hr_test_religious_selection_population_preserved
+                value = no
+            }
+
+            # Arrange an existing Hellenic country.
+
+            set_variable = hr_hellenism_restored
+            set_state_religion = rel:hr_hellenism
+
+            every_scope_pop = {
+                limit = {
+                    religion = rel:protestant
+                }
+
+                change_pop_religion = {
+                    target = rel:hr_hellenism
+                    value = 0.1
+                }
+            }
+
+            set_variable = {
+                name = hr_religious_succession_page_offset
+                value = 0
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:catholic
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:protestant
+            }
+
+            # Record religious populations before selection.
+
+            save_temporary_scope_value_as = {
+                name = hr_test_selection_hellenic_before
+                value = {
+                    value = 0
+                    every_scope_pop = {
+                        limit = { religion = rel:hr_hellenism }
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_selection_catholic_before
+                value = {
+                    value = 0
+                    every_scope_pop = {
+                        limit = { religion = rel:catholic }
+                        add = total_size
+                    }
+                }
+            }
+
+            save_temporary_scope_value_as = {
+                name = hr_test_selection_protestant_before
+                value = {
+                    value = 0
+                    every_scope_pop = {
+                        limit = { religion = rel:protestant }
+                        add = total_size
+                    }
+                }
+            }
+
+            # Validate the initial state independently.
+
+            if = {
+                limit = {
+                    hr_has_hellenic_state_religion = yes
+                    has_variable = hr_hellenism_restored
+
+                    var:hr_religious_succession_page_offset = 0
+
+                    scope:hr_test_selection_hellenic_before > 0
+                    scope:hr_test_selection_catholic_before > 0
+                    scope:hr_test_selection_protestant_before > 0
+
+                    is_target_in_variable_list = {
+                        name = hr_pending_religious_successors
+                        target = rel:catholic
+                    }
+
+                    is_target_in_variable_list = {
+                        name = hr_pending_religious_successors
+                        target = rel:protestant
+                    }
+                }
+
+                set_variable = {
+                    name = hr_test_religious_selection_fixture_valid
+                    value = yes
+                }
+
+                # Explicitly select Catholicism.
+
+                rel:catholic = {
+                    save_scope_as = hr_selected_religious_successor
+                }
+
+                hr_apply_religious_successor = yes
+
+                # Verify population preservation.
+
+                save_temporary_scope_value_as = {
+                    name = hr_test_selection_hellenic_after
+                    value = {
+                        value = 0
+                        every_scope_pop = {
+                            limit = { religion = rel:hr_hellenism }
+                            add = total_size
+                        }
+                    }
+                }
+
+                save_temporary_scope_value_as = {
+                    name = hr_test_selection_catholic_after
+                    value = {
+                        value = 0
+                        every_scope_pop = {
+                            limit = { religion = rel:catholic }
+                            add = total_size
+                        }
+                    }
+                }
+
+                save_temporary_scope_value_as = {
+                    name = hr_test_selection_protestant_after
+                    value = {
+                        value = 0
+                        every_scope_pop = {
+                            limit = { religion = rel:protestant }
+                            add = total_size
+                        }
+                    }
+                }
+
+                if = {
+                    limit = {
+                        scope:hr_test_selection_hellenic_after = scope:hr_test_selection_hellenic_before
+                        scope:hr_test_selection_catholic_after = scope:hr_test_selection_catholic_before
+                        scope:hr_test_selection_protestant_after = scope:hr_test_selection_protestant_before
+                    }
+
+                    set_variable = {
+                        name = hr_test_religious_selection_population_preserved
+                        value = yes
+                    }
+                }
+            }
+        }
+    }
+}

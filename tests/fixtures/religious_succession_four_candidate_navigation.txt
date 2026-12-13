@@ -1,0 +1,244 @@
+﻿hr_test_religious_succession_four_candidate_page_setup = {
+    effect = {
+        c:DEN = {
+            set_variable = {
+                name = hr_test_religious_succession_next_page_valid
+                value = no
+            }
+
+            set_variable = {
+                name = hr_test_religious_succession_forward_navigation_valid
+                value = no
+            }
+
+            set_variable = {
+                name = hr_test_religious_succession_backward_navigation_valid
+                value = no
+            }
+
+            set_variable = {
+                name = hr_religious_succession_page_offset
+                value = 0
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:catholic
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:protestant
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:orthodox
+            }
+
+            add_to_variable_list = {
+                name = hr_pending_religious_successors
+                target = rel:sunni
+            }
+
+            save_scope_value_as = {
+                name = hr_religious_succession_has_next_page
+                value = 0
+            }
+
+            # Poison the output before preparing the first page.
+
+            save_scope_value_as = {
+                name = hr_religious_succession_has_previous_page
+                value = 1
+            }
+
+            hr_prepare_religious_succession_page = yes
+
+            save_scope_value_as = {
+                name = hr_test_first_page_has_previous
+                value = scope:hr_religious_succession_has_previous_page
+            }
+
+            if = {
+                limit = {
+                    scope:hr_religious_succession_page_size = 3
+                    scope:hr_religious_succession_has_next_page = 1
+                }
+
+                set_variable = {
+                    name = hr_test_religious_succession_next_page_valid
+                    value = yes
+                }
+            }
+
+            # Preserve the candidates displayed on the first page.
+
+            if = {
+                limit = {
+                    var:hr_test_religious_succession_next_page_valid = yes
+                    exists = scope:hr_religious_succession_page_a
+                    exists = scope:hr_religious_succession_page_b
+                    exists = scope:hr_religious_succession_page_c
+                }
+
+                scope:hr_religious_succession_page_a = {
+                    save_scope_as = hr_test_first_page_candidate_a
+                }
+
+                scope:hr_religious_succession_page_b = {
+                    save_scope_as = hr_test_first_page_candidate_b
+                }
+
+                scope:hr_religious_succession_page_c = {
+                    save_scope_as = hr_test_first_page_candidate_c
+                }
+
+                # Navigate and prepare the requested page.
+
+                hr_advance_religious_succession_page = yes
+
+                save_scope_value_as = {
+                    name = hr_religious_succession_has_previous_page
+                    value = 0
+                }
+
+                hr_prepare_religious_succession_page = yes
+
+                save_scope_value_as = {
+                    name = hr_test_second_page_has_previous
+                    value = scope:hr_religious_succession_has_previous_page
+                }
+
+                if = {
+                    limit = {
+                        var:hr_religious_succession_page_offset = 3
+                        scope:hr_religious_succession_page_size = 1
+                        scope:hr_religious_succession_has_next_page = 0
+                        exists = scope:hr_religious_succession_page_a
+                    }
+
+                    if = {
+                        limit = {
+                            scope:hr_religious_succession_page_a = {
+                                NOT = {
+                                    this = scope:hr_test_first_page_candidate_a
+                                }
+
+                                NOT = {
+                                    this = scope:hr_test_first_page_candidate_b
+                                }
+
+                                NOT = {
+                                    this = scope:hr_test_first_page_candidate_c
+                                }
+                            }
+
+                            is_target_in_variable_list = {
+                                name = hr_pending_religious_successors
+                                target = scope:hr_religious_succession_page_a
+                            }
+
+                            is_target_in_variable_list = {
+                                name = hr_pending_religious_successors
+                                target = rel:catholic
+                            }
+
+                            is_target_in_variable_list = {
+                                name = hr_pending_religious_successors
+                                target = rel:protestant
+                            }
+
+                            is_target_in_variable_list = {
+                                name = hr_pending_religious_successors
+                                target = rel:orthodox
+                            }
+
+                            is_target_in_variable_list = {
+                                name = hr_pending_religious_successors
+                                target = rel:sunni
+                            }
+                        }
+
+                        set_variable = {
+                            name = hr_test_religious_succession_forward_navigation_valid
+                            value = yes
+                        }
+                    }
+                }
+
+                # Return to the first page after successful forward navigation.
+
+                if = {
+                    limit = {
+                        var:hr_test_religious_succession_forward_navigation_valid = yes
+                    }
+
+                    hr_retreat_religious_succession_page = yes
+
+                    save_scope_value_as = {
+                        name = hr_religious_succession_has_previous_page
+                        value = 1
+                    }
+
+                    hr_prepare_religious_succession_page = yes
+
+                    if = {
+                        limit = {
+                            var:hr_religious_succession_page_offset = 0
+                            scope:hr_religious_succession_page_size = 3
+                            scope:hr_religious_succession_has_next_page = 1
+                            scope:hr_religious_succession_has_previous_page = 0
+                            scope:hr_test_first_page_has_previous = 0
+                            scope:hr_test_second_page_has_previous = 1
+                            exists = scope:hr_religious_succession_page_a
+                            exists = scope:hr_religious_succession_page_b
+                            exists = scope:hr_religious_succession_page_c
+                        }
+
+                        if = {
+                            limit = {
+                                scope:hr_religious_succession_page_a = {
+                                    this = scope:hr_test_first_page_candidate_a
+                                }
+
+                                scope:hr_religious_succession_page_b = {
+                                    this = scope:hr_test_first_page_candidate_b
+                                }
+
+                                scope:hr_religious_succession_page_c = {
+                                    this = scope:hr_test_first_page_candidate_c
+                                }
+
+                                is_target_in_variable_list = {
+                                    name = hr_pending_religious_successors
+                                    target = rel:catholic
+                                }
+
+                                is_target_in_variable_list = {
+                                    name = hr_pending_religious_successors
+                                    target = rel:protestant
+                                }
+
+                                is_target_in_variable_list = {
+                                    name = hr_pending_religious_successors
+                                    target = rel:orthodox
+                                }
+
+                                is_target_in_variable_list = {
+                                    name = hr_pending_religious_successors
+                                    target = rel:sunni
+                                }
+                            }
+
+                            set_variable = {
+                                name = hr_test_religious_succession_backward_navigation_valid
+                                value = yes
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

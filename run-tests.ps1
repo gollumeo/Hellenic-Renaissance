@@ -12,24 +12,44 @@
     $lastXmlRejection = $null
     $textReport = @()
     $expectedNonPass = @{}
-    $fixtureSource = Join-Path $PSScriptRoot 'tests\fixtures\religious_succession_on_actions.txt'
-    $fixtureTarget = Join-Path $PSScriptRoot 'common\on_actions\hr_test_religious_succession_on_actions.txt'
-    $fixtureStaged = $false
+    $fixtureDirectory = Join-Path $PSScriptRoot 'tests\fixtures'
+    $fixtureDispatcher = Join-Path $fixtureDirectory 'religious_succession_on_actions.txt'
+    $fixtureTargetDirectory = Join-Path $PSScriptRoot 'common\on_actions'
+    $stagedFixtures = @()
 
     if (Get-Process -Name victoria3 -ErrorAction SilentlyContinue) {
         throw 'Victoria 3 is already running'
     }
 
-    if (Test-Path -LiteralPath $fixtureTarget) {
-        throw 'Test fixture already exists in common/on_actions; inspect and remove it before running tests'
+    if (-not (Test-Path -LiteralPath $fixtureDispatcher -PathType Leaf)) {
+        throw 'Test fixture dispatcher is missing'
     }
-    if (-not (Test-Path -LiteralPath $fixtureSource -PathType Leaf)) {
-        throw 'Test fixture source is missing'
+
+    # All top-level .txt files in tests/fixtures are test-only on_actions.
+    $fixturePlan = @(
+        Get-ChildItem -LiteralPath $fixtureDirectory -Filter '*.txt' -File -ErrorAction Stop |
+            Sort-Object Name |
+            ForEach-Object {
+                [PSCustomObject]@{
+                    Source = $_.FullName
+                    Target = Join-Path $fixtureTargetDirectory ("hr_test_" + $_.Name)
+                }
+            }
+    )
+
+    # Check every destination before modifying any file.
+    foreach ($fixture in $fixturePlan) {
+        if (Test-Path -LiteralPath $fixture.Target) {
+            throw "Test fixture already exists: $($fixture.Target); inspect and remove it before running tests"
+        }
     }
 
     try {
-        $fixtureStaged = $true
-        Copy-Item -LiteralPath $fixtureSource -Destination $fixtureTarget -ErrorAction Stop
+        foreach ($fixture in $fixturePlan) {
+            $stagedFixtures += $fixture.Target
+            Copy-Item -LiteralPath $fixture.Source -Destination $fixture.Target -ErrorAction Stop
+        }
+        Write-Output "Test fixtures staged: $($stagedFixtures.Count)"
 
         foreach ($file in $vanillaSuites) {
             Rename-Item -LiteralPath (Join-Path $tests $file) `
@@ -154,9 +174,21 @@
                 Write-Output "Vanilla suites restored: $($renamed.Count)"
             }
             finally {
-                if ($fixtureStaged -and (Test-Path -LiteralPath $fixtureTarget)) {
-                    Remove-Item -LiteralPath $fixtureTarget -ErrorAction Stop
-                    Write-Output 'Test fixture removed.'
+                $removedFixtures = 0
+                $cleanupFailures = @()
+                foreach ($target in $stagedFixtures) {
+                    try {
+                        if (Test-Path -LiteralPath $target) {
+                            Remove-Item -LiteralPath $target -ErrorAction Stop
+                            $removedFixtures++
+                        }
+                    } catch {
+                        $cleanupFailures += "$($target): $($_.Exception.Message)"
+                    }
+                }
+                Write-Output "Test fixtures removed: $removedFixtures"
+                if ($cleanupFailures.Count -gt 0) {
+                    throw ("Test fixture cleanup failed: " + ($cleanupFailures -join '; '))
                 }
             }
         }
