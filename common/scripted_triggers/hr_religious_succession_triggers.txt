@@ -1,3 +1,14 @@
 ﻿hr_can_abandon_hellenism = {
+    this = c:GRE
     hr_has_hellenic_state_religion = yes
+    has_variable = hr_hellenism_restored
+    hr_has_religious_alternative = yes
+}
+
+hr_has_religious_alternative = {
+    any_scope_pop = {
+        NOT = {
+            religion = rel:hr_hellenism
+        }
+    }
 }
