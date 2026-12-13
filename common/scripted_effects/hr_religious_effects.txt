@@ -500,6 +500,10 @@ hr_request_hellenism_abandonment = {
     if = {
         limit = {
             hr_can_abandon_hellenism = yes
+
+            NOT = {
+                has_variable_list = hr_pending_religious_successors
+            }
         }
 
         hr_abandon_hellenism = yes
