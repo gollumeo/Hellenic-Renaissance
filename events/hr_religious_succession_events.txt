@@ -1,0 +1,123 @@
+﻿namespace = hr_religious_succession
+
+hr_religious_succession.1 = {
+    type = country_event
+    placement = root
+
+    title = hr_religious_succession.1.t
+    desc = hr_religious_succession.1.d
+
+    duration = 3
+
+    trigger = {
+        hr_has_hellenic_state_religion = yes
+        has_variable_list = hr_pending_religious_successors
+        has_variable = hr_religious_succession_page_offset
+    }
+
+    immediate = {
+        hr_prepare_religious_succession_page = yes
+    }
+
+    option = {
+        name = hr_religious_succession.1.candidate_a
+
+        trigger = {
+            scope:hr_religious_succession_page_size >= 1
+        }
+
+        ai_chance = {
+            base = 0
+        }
+
+        scope:hr_religious_succession_page_a = {
+            save_scope_as = hr_selected_religious_successor
+        }
+
+        hr_apply_religious_successor = yes
+    }
+
+    option = {
+        name = hr_religious_succession.1.candidate_b
+
+        trigger = {
+            scope:hr_religious_succession_page_size >= 2
+        }
+
+        ai_chance = {
+            base = 0
+        }
+
+        scope:hr_religious_succession_page_b = {
+            save_scope_as = hr_selected_religious_successor
+        }
+
+        hr_apply_religious_successor = yes
+    }
+
+    option = {
+        name = hr_religious_succession.1.candidate_c
+
+        trigger = {
+            scope:hr_religious_succession_page_size >= 3
+        }
+
+        ai_chance = {
+            base = 0
+        }
+
+        scope:hr_religious_succession_page_c = {
+            save_scope_as = hr_selected_religious_successor
+        }
+
+        hr_apply_religious_successor = yes
+    }
+
+    option = {
+        name = hr_religious_succession.1.previous
+
+        trigger = {
+            scope:hr_religious_succession_has_previous_page = 1
+        }
+
+        ai_chance = {
+            base = 0
+        }
+
+        hr_retreat_religious_succession_page = yes
+
+        trigger_event = {
+            id = hr_religious_succession.1
+            popup = yes
+        }
+    }
+
+    option = {
+        name = hr_religious_succession.1.next
+
+        trigger = {
+            scope:hr_religious_succession_has_next_page = 1
+        }
+
+        ai_chance = {
+            base = 0
+        }
+
+        hr_advance_religious_succession_page = yes
+
+        trigger_event = {
+            id = hr_religious_succession.1
+            popup = yes
+        }
+    }
+
+    option = {
+        name = hr_religious_succession.1.defer
+
+        default_option = yes
+
+        ai_chance = {
+            base = 100
+        }
+    }
+}

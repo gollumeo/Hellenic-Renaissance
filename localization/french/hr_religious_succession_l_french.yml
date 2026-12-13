@@ -1,0 +1,9 @@
+﻿l_french:
+ hr_religious_succession.1.t: "La succession religieuse"
+ hr_religious_succession.1.d: "Plusieurs confessions disposent d'une légitimité démographique et politique équivalente pour succéder à l'hellénisme. Il nous appartient désormais de déterminer laquelle deviendra la nouvelle religion d'État."
+ hr_religious_succession.1.candidate_a: "Adopter [SCOPE.sReligion('hr_religious_succession_page_a').GetName]"
+ hr_religious_succession.1.candidate_b: "Adopter [SCOPE.sReligion('hr_religious_succession_page_b').GetName]"
+ hr_religious_succession.1.candidate_c: "Adopter [SCOPE.sReligion('hr_religious_succession_page_c').GetName]"
+ hr_religious_succession.1.previous: "Page précédente"
+ hr_religious_succession.1.next: "Page suivante"
+ hr_religious_succession.1.defer: "Reporter le choix"
