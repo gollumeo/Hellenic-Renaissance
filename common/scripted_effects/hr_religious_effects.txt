@@ -355,3 +355,39 @@ hr_abandon_hellenism = {
         }
     }
 }
+
+hr_prepare_religious_succession_page = {
+    save_scope_value_as = {
+        name = hr_religious_succession_page_size
+        value = 0
+    }
+
+    every_in_list = {
+        variable = hr_pending_religious_successors
+
+        if = {
+            limit = {
+                scope:hr_religious_succession_page_size = 0
+            }
+
+            save_scope_as = hr_religious_succession_page_a
+
+            save_scope_value_as = {
+                name = hr_religious_succession_page_size
+                value = 1
+            }
+        }
+        else_if = {
+            limit = {
+                scope:hr_religious_succession_page_size = 1
+            }
+
+            save_scope_as = hr_religious_succession_page_b
+
+            save_scope_value_as = {
+                name = hr_religious_succession_page_size
+                value = 2
+            }
+        }
+    }
+}

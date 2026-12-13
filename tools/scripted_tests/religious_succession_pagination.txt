@@ -1,0 +1,17 @@
+﻿last_date = "1836.1.5"
+
+tests = {
+    pending_religious_selection_exposes_both_candidates_on_first_page = {
+        success = {
+            c:KOR ?= {
+                var:hr_test_residual_demographic_tie_valid = yes
+                var:hr_test_residual_political_tie_valid = yes
+                var:hr_test_religious_succession_first_page_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+}

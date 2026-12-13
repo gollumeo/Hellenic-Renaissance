@@ -7,6 +7,7 @@
         hr_test_hellenic_majority_succession_setup
         hr_test_political_succession_setup
         hr_test_residual_political_tie_setup
+        hr_test_religious_succession_page_setup
     }
 }
 
@@ -1104,6 +1105,58 @@ hr_test_residual_political_tie_setup = {
                 }
 
                 hr_abandon_hellenism = yes
+            }
+        }
+    }
+}
+
+hr_test_religious_succession_page_setup = {
+    effect = {
+        c:KOR = {
+            set_variable = {
+                name = hr_test_religious_succession_first_page_valid
+                value = no
+            }
+
+            save_scope_value_as = {
+                name = hr_religious_succession_page_size
+                value = 0
+            }
+
+            hr_prepare_religious_succession_page = yes
+
+            if = {
+                limit = {
+                    exists = scope:hr_religious_succession_page_a
+                    exists = scope:hr_religious_succession_page_b
+                }
+
+                if = {
+                    limit = {
+                        scope:hr_religious_succession_page_size = 2
+
+                        is_target_in_variable_list = {
+                            name = hr_pending_religious_successors
+                            target = scope:hr_religious_succession_page_a
+                        }
+
+                        is_target_in_variable_list = {
+                            name = hr_pending_religious_successors
+                            target = scope:hr_religious_succession_page_b
+                        }
+
+                        scope:hr_religious_succession_page_a = {
+                            NOT = {
+                                this = scope:hr_religious_succession_page_b
+                            }
+                        }
+                    }
+
+                    set_variable = {
+                        name = hr_test_religious_succession_first_page_valid
+                        value = yes
+                    }
+                }
             }
         }
     }
