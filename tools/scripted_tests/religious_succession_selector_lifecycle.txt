@@ -1,0 +1,23 @@
+last_date = "1836.1.5"
+
+tests = {
+    closing_active_selector_releases_lock_and_preserves_pending_succession = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_duplicate_request_preserved_active_event = yes
+                var:hr_test_selector_close_preserves_pending = yes
+            }
+        }
+        fail = { game_date > "1836.1.3" }
+    }
+
+    closed_selector_can_be_reopened = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_selector_close_preserves_pending = yes
+                var:hr_test_selector_reopens_after_close = yes
+            }
+        }
+        fail = { game_date > "1836.1.3" }
+    }
+}

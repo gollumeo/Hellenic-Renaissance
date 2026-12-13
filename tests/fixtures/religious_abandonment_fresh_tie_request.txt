@@ -5,6 +5,8 @@
             set_variable = { name = hr_test_fresh_tie_pending_created value = no }
             set_variable = { name = hr_test_fresh_tie_event_delivered value = no }
             set_variable = { name = hr_test_duplicate_request_preserved_active_event value = no }
+            set_variable = { name = hr_test_selector_close_preserves_pending value = no }
+            set_variable = { name = hr_test_selector_reopens_after_close value = no }
 
             # Run after the existing Greek algorithm scenario. Do not mask its failure.
             if = {
@@ -143,6 +145,48 @@
                             trigger_else = { always = no }
                         }
                         set_variable = { name = hr_test_duplicate_request_preserved_active_event value = yes }
+                    }
+                }
+
+                # Exercise the close effect in country scope; actual event dismissal is a GUI check.
+                if = {
+                    limit = {
+                        var:hr_test_duplicate_request_preserved_active_event = yes
+                        has_variable = hr_religious_succession_selector_active
+                    }
+
+                    hr_close_religious_succession_selector = yes
+
+                    if = {
+                        limit = {
+                            NOT = { has_variable = hr_religious_succession_selector_active }
+                            hr_has_hellenic_state_religion = yes
+                            has_variable = hr_hellenism_restored
+                            has_variable_list = hr_pending_religious_successors
+                            is_target_in_variable_list = { name = hr_pending_religious_successors target = rel:catholic }
+                            is_target_in_variable_list = { name = hr_pending_religious_successors target = rel:protestant }
+                            any_in_list = { variable = hr_pending_religious_successors count = 2 always = yes }
+                            NOT = { any_in_list = { variable = hr_pending_religious_successors count = 3 always = yes } }
+                            trigger_if = {
+                                limit = { has_variable = hr_religious_succession_page_offset }
+                                var:hr_religious_succession_page_offset = 0
+                            }
+                            trigger_else = { always = no }
+                        }
+                        set_variable = { name = hr_test_selector_close_preserves_pending value = yes }
+
+                        save_temporary_scope_value_as = {
+                            name = hr_test_events_before_reopen_after_close
+                            value = num_pending_events
+                        }
+                        hr_request_hellenism_abandonment = yes
+                        if = {
+                            limit = {
+                                num_pending_events > scope:hr_test_events_before_reopen_after_close
+                                has_variable = hr_religious_succession_selector_active
+                            }
+                            set_variable = { name = hr_test_selector_reopens_after_close value = yes }
+                        }
                     }
                 }
 
