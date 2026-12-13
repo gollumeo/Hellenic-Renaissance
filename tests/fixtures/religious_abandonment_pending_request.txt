@@ -1,0 +1,101 @@
+﻿hr_test_pending_abandonment_request_setup = {
+    effect = {
+        c:GRE = {
+            # HR-016i.8d.1-2: preserve and reopen a deferred succession.
+            set_variable = { name = hr_test_pending_abandonment_fixture_valid value = no }
+            set_variable = { name = hr_test_pending_abandonment_preserved value = no }
+            set_variable = { name = hr_test_pending_abandonment_event_delivered value = no }
+
+            if = {
+                limit = {
+                    any_scope_pop = { NOT = { religion = rel:hr_hellenism } }
+                    hr_has_hellenic_state_religion = yes
+                    has_variable = hr_hellenism_restored
+                    NOT = { has_variable_list = hr_pending_religious_successors }
+                    NOT = { has_variable = hr_religious_succession_page_offset }
+                }
+
+                # Arrange a previously deferred succession.
+                add_to_variable_list = { name = hr_pending_religious_successors target = rel:catholic }
+                add_to_variable_list = { name = hr_pending_religious_successors target = rel:protestant }
+                add_to_variable_list = { name = hr_pending_religious_successors target = rel:orthodox }
+                add_to_variable_list = { name = hr_pending_religious_successors target = rel:sunni }
+                set_variable = { name = hr_religious_succession_page_offset value = 3 }
+
+                if = {
+                    limit = {
+                        any_in_list = {
+                            variable = hr_pending_religious_successors
+                            count = 4
+                            always = yes
+                        }
+                        var:hr_religious_succession_page_offset = 3
+                    }
+                    set_variable = { name = hr_test_pending_abandonment_fixture_valid value = yes }
+
+                    # Observe the request while the pending succession still exists.
+                    save_temporary_scope_value_as = {
+                        name = hr_test_pending_events_before_request
+                        value = num_pending_events
+                    }
+
+                    # Act: one request for both preservation and delivery assertions.
+                    hr_request_hellenism_abandonment = yes
+
+                    if = {
+                        limit = {
+                            num_pending_events > scope:hr_test_pending_events_before_request
+                        }
+                        set_variable = { name = hr_test_pending_abandonment_event_delivered value = yes }
+                    }
+
+                    # Assert preservation before cleanup.
+                    if = {
+                        limit = {
+                            hr_has_hellenic_state_religion = yes
+                            has_variable = hr_hellenism_restored
+                            has_variable = hr_religious_succession_page_offset
+                            var:hr_religious_succession_page_offset = 3
+
+                            any_in_list = {
+                                variable = hr_pending_religious_successors
+                                count = 4
+                                always = yes
+                            }
+                            NOT = {
+                                any_in_list = {
+                                    variable = hr_pending_religious_successors
+                                    count = 5
+                                    always = yes
+                                }
+                            }
+
+                            is_target_in_variable_list = {
+                                name = hr_pending_religious_successors
+                                target = rel:catholic
+                            }
+                            is_target_in_variable_list = {
+                                name = hr_pending_religious_successors
+                                target = rel:protestant
+                            }
+                            is_target_in_variable_list = {
+                                name = hr_pending_religious_successors
+                                target = rel:orthodox
+                            }
+                            is_target_in_variable_list = {
+                                name = hr_pending_religious_successors
+                                target = rel:sunni
+                            }
+                        }
+                        set_variable = { name = hr_test_pending_abandonment_preserved value = yes }
+                    }
+                }
+
+                # Restore the initial state for the original algorithm tests.
+                clear_variable_list = hr_pending_religious_successors
+                remove_variable = hr_religious_succession_page_offset
+                set_state_religion = rel:hr_hellenism
+            }
+        }
+    }
+}

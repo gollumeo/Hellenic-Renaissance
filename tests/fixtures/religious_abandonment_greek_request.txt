@@ -1,0 +1,31 @@
+﻿hr_test_greek_abandonment_request_setup = {
+    effect = {
+        c:GRE = {
+            # HR-016i.8c: a nominal request applies the unique successor.
+            set_variable = { name = hr_test_abandonment_request_applied value = no }
+
+            if = {
+                limit = {
+                    hr_has_hellenic_state_religion = yes
+                    has_variable = hr_hellenism_restored
+                    any_scope_pop = { NOT = { religion = rel:hr_hellenism } }
+                    NOT = { has_variable_list = hr_pending_religious_successors }
+                }
+                hr_request_hellenism_abandonment = yes
+
+                if = {
+                    limit = {
+                        country_has_state_religion = rel:orthodox
+                        has_variable = hr_hellenism_restored
+                        NOT = { has_variable_list = hr_pending_religious_successors }
+                        NOT = { has_variable = hr_religious_succession_page_offset }
+                    }
+                    set_variable = { name = hr_test_abandonment_request_applied value = yes }
+                }
+
+                # Restore the initial state for subsequent scenarios.
+                set_state_religion = rel:hr_hellenism
+            }
+        }
+    }
+}

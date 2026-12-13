@@ -1,0 +1,44 @@
+﻿hr_test_greek_abandonment_eligibility_setup = {
+    effect = {
+        c:GRE = {
+            # HR-016i.8a: nominal eligibility.
+            set_variable = { name = hr_test_abandonment_eligibility_fixture_valid value = no }
+            set_variable = { name = hr_test_abandonment_eligible value = no }
+
+            if = {
+                limit = {
+                    hr_has_hellenic_state_religion = yes
+                    has_variable = hr_hellenism_restored
+                    any_scope_pop = {
+                        NOT = { religion = rel:hr_hellenism }
+                    }
+                    NOT = { has_variable_list = hr_pending_religious_successors }
+                }
+                set_variable = { name = hr_test_abandonment_eligibility_fixture_valid value = yes }
+
+                if = {
+                    limit = { hr_can_abandon_hellenism = yes }
+                    set_variable = { name = hr_test_abandonment_eligible value = yes }
+                }
+            }
+
+            # HR-016i.8b: restoration history is required.
+            set_variable = { name = hr_test_abandonment_without_restoration_denied value = no }
+
+            if = {
+                limit = { var:hr_test_abandonment_eligibility_fixture_valid = yes }
+                remove_variable = hr_hellenism_restored
+
+                if = {
+                    limit = {
+                        NOT = { has_variable = hr_hellenism_restored }
+                        NOT = { hr_can_abandon_hellenism = yes }
+                    }
+                    set_variable = { name = hr_test_abandonment_without_restoration_denied value = yes }
+                }
+
+                set_variable = hr_hellenism_restored
+            }
+        }
+    }
+}

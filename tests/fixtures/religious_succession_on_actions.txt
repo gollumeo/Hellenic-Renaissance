@@ -1,6 +1,15 @@
 ﻿on_game_started = {
     on_actions = {
+        # GRE: prepare population once; run guarded scenarios before direct algorithm.
+        hr_test_greek_succession_prepare
+        hr_test_greek_abandonment_eligibility_setup
+        hr_test_greek_abandonment_request_setup
+        hr_test_pending_abandonment_request_setup
         hr_test_religious_succession_setup
+        # PRU: same arrangement; foreign requests must not mutate it.
+        hr_test_prussian_succession_prepare
+        hr_test_foreign_abandonment_eligibility_setup
+        hr_test_foreign_abandonment_request_setup
         hr_test_protestant_succession_setup
         hr_test_catholic_succession_setup
         hr_test_relative_majority_succession_setup
