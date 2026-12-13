@@ -2,6 +2,7 @@
     if = {
         limit = {
             hr_can_abandon_hellenism = yes
+            NOT = { has_variable = hr_religious_succession_selector_active }
         }
 
         if = {
@@ -24,5 +25,12 @@
                 popup = yes
             }
         }
+    }
+}
+
+hr_close_religious_succession_selector = {
+    if = {
+        limit = { has_variable = hr_religious_succession_selector_active }
+        remove_variable = hr_religious_succession_selector_active
     }
 }

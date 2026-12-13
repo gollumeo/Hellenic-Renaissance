@@ -16,6 +16,7 @@ hr_religious_succession.1 = {
     }
 
     immediate = {
+        set_variable = hr_religious_succession_selector_active
         hr_prepare_religious_succession_page = yes
     }
 
@@ -35,6 +36,7 @@ hr_religious_succession.1 = {
         }
 
         hr_apply_religious_successor = yes
+        hr_close_religious_succession_selector = yes
     }
 
     option = {
@@ -53,6 +55,7 @@ hr_religious_succession.1 = {
         }
 
         hr_apply_religious_successor = yes
+        hr_close_religious_succession_selector = yes
     }
 
     option = {
@@ -71,6 +74,7 @@ hr_religious_succession.1 = {
         }
 
         hr_apply_religious_successor = yes
+        hr_close_religious_succession_selector = yes
     }
 
     option = {
@@ -119,5 +123,7 @@ hr_religious_succession.1 = {
         ai_chance = {
             base = 100
         }
+
+        hr_close_religious_succession_selector = yes
     }
 }

@@ -104,4 +104,19 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    repeated_abandonment_request_does_not_duplicate_active_selector = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_fresh_tie_fixture_valid = yes
+                var:hr_test_fresh_tie_pending_created = yes
+                var:hr_test_fresh_tie_event_delivered = yes
+                var:hr_test_duplicate_request_preserved_active_event = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }

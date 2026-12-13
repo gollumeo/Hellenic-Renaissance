@@ -91,6 +91,12 @@
                     }
                 }
 
+                # Reset selector bookkeeping for the next fixture; this does not cancel queued events.
+                if = {
+                    limit = { has_variable = hr_religious_succession_selector_active }
+                    remove_variable = hr_religious_succession_selector_active
+                }
+
                 # Restore the initial state for the original algorithm tests.
                 clear_variable_list = hr_pending_religious_successors
                 remove_variable = hr_religious_succession_page_offset
