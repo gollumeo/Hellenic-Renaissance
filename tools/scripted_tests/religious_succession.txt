@@ -171,4 +171,30 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    repeated_abandonment_request_reopens_succession_event = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_pending_abandonment_fixture_valid = yes
+                var:hr_test_pending_abandonment_preserved = yes
+                var:hr_test_pending_abandonment_event_delivered = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    religious_succession_event_delivery_is_observable = {
+        success = {
+            c:AUS ?= {
+                var:hr_test_succession_event_delivery_observable = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }
