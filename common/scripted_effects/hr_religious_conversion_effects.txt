@@ -1,0 +1,16 @@
+﻿hr_convert_initial_believers = {
+    custom_tooltip = hr_initial_conversion_tt
+
+    hidden_effect = {
+        every_scope_pop = {
+            limit = {
+                religion = rel:orthodox
+            }
+
+            change_pop_religion = {
+                target = rel:hr_hellenism
+                value = hr_initial_conversion_rate
+            }
+        }
+    }
+}
