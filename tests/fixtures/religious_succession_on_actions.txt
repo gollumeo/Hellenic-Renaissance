@@ -1172,6 +1172,11 @@ hr_test_religious_succession_three_candidate_page_setup = {
             }
 
             set_variable = {
+                name = hr_test_religious_succession_no_next_page_valid
+                value = no
+            }
+
+            set_variable = {
                 name = hr_religious_succession_page_offset
                 value = 0
             }
@@ -1189,6 +1194,13 @@ hr_test_religious_succession_three_candidate_page_setup = {
             add_to_variable_list = {
                 name = hr_pending_religious_successors
                 target = rel:orthodox
+            }
+
+            # Initialize the output with an intentionally incorrect value.
+
+            save_scope_value_as = {
+                name = hr_religious_succession_has_next_page
+                value = 1
             }
 
             hr_prepare_religious_succession_page = yes
@@ -1240,6 +1252,17 @@ hr_test_religious_succession_three_candidate_page_setup = {
                         name = hr_test_religious_succession_three_candidate_page_valid
                         value = yes
                     }
+                }
+            }
+
+            if = {
+                limit = {
+                    scope:hr_religious_succession_has_next_page = 0
+                }
+
+                set_variable = {
+                    name = hr_test_religious_succession_no_next_page_valid
+                    value = yes
                 }
             }
         }

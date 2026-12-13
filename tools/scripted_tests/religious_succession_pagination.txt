@@ -26,4 +26,17 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    three_pending_religious_candidates_do_not_require_pagination = {
+        success = {
+            c:SWI ?= {
+                var:hr_test_religious_succession_three_candidate_page_valid = yes
+                var:hr_test_religious_succession_no_next_page_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }
