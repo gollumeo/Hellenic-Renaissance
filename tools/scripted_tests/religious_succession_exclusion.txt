@@ -25,4 +25,51 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    no_eligible_religious_successor_fixture_is_valid = {
+        success = {
+            c:SAX ?= {
+                var:hr_test_no_eligible_successor_fixture_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_without_eligible_successor_preserves_state = {
+        success = {
+            c:SAX ?= {
+                var:hr_test_no_eligible_successor_fixture_valid = yes
+
+                hr_has_hellenic_state_religion = yes
+                has_variable = hr_hellenism_restored
+
+                any_scope_pop = {
+                    religion = rel:hr_hellenism
+                }
+
+                NOT = {
+                    any_scope_pop = {
+                        NOT = {
+                            religion = rel:hr_hellenism
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_variable_list = hr_pending_religious_successors
+                }
+
+                NOT = {
+                    has_variable = hr_religious_succession_page_offset
+                }
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }

@@ -12,6 +12,7 @@
         hr_test_religious_succession_four_candidate_page_setup
         hr_test_explicit_religious_selection_setup
         hr_test_ineligible_religious_successor_setup
+        hr_test_no_eligible_religious_successor_setup
     }
 }
 
@@ -1752,6 +1753,71 @@ hr_test_ineligible_religious_successor_setup = {
                 }
 
                 hr_apply_religious_successor = yes
+            }
+        }
+    }
+}
+
+hr_test_no_eligible_religious_successor_setup = {
+    effect = {
+        c:SAX = {
+            set_variable = {
+                name = hr_test_no_eligible_successor_fixture_valid
+                value = no
+            }
+
+            # Arrange an entirely Hellenic country.
+
+            set_variable = hr_hellenism_restored
+            set_state_religion = rel:hr_hellenism
+
+            every_scope_pop = {
+                limit = {
+                    NOT = {
+                        religion = rel:hr_hellenism
+                    }
+                }
+
+                change_pop_religion = {
+                    target = rel:hr_hellenism
+                    value = 1
+                }
+            }
+
+            # Validate the absence of alternative religions.
+
+            if = {
+                limit = {
+                    hr_has_hellenic_state_religion = yes
+                    has_variable = hr_hellenism_restored
+
+                    any_scope_pop = {
+                        religion = rel:hr_hellenism
+                    }
+
+                    NOT = {
+                        any_scope_pop = {
+                            NOT = {
+                                religion = rel:hr_hellenism
+                            }
+                        }
+                    }
+
+                    NOT = {
+                        has_variable_list = hr_pending_religious_successors
+                    }
+
+                    NOT = {
+                        has_variable = hr_religious_succession_page_offset
+                    }
+                }
+
+                set_variable = {
+                    name = hr_test_no_eligible_successor_fixture_valid
+                    value = yes
+                }
+
+                hr_abandon_hellenism = yes
             }
         }
     }
