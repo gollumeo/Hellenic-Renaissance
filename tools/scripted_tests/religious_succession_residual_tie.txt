@@ -107,4 +107,41 @@ tests = {
             game_date > "1836.1.3"
         }
     }
+
+    explicit_religious_successor_selection_fixture_is_valid = {
+        success = {
+            c:NET ?= {
+                var:hr_test_religious_selection_fixture_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    selecting_pending_religious_successor_resolves_succession = {
+        success = {
+            c:NET ?= {
+                var:hr_test_religious_selection_fixture_valid = yes
+                var:hr_test_religious_selection_population_preserved = yes
+
+                country_has_state_religion = rel:catholic
+
+                has_variable = hr_hellenism_restored
+
+                NOT = {
+                    has_variable_list = hr_pending_religious_successors
+                }
+
+                NOT = {
+                    has_variable = hr_religious_succession_page_offset
+                }
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
 }

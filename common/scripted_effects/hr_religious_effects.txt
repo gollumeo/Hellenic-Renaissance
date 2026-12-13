@@ -478,3 +478,11 @@ hr_retreat_religious_succession_page = {
         subtract = 3
     }
 }
+
+hr_apply_religious_successor = {
+    set_state_religion = scope:hr_selected_religious_successor
+
+    clear_variable_list = hr_pending_religious_successors
+
+    remove_variable = hr_religious_succession_page_offset
+}
