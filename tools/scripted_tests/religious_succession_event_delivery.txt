@@ -1,0 +1,15 @@
+last_date = "1836.1.5"
+
+tests = {
+    religious_succession_event_delivery_is_observable = {
+        success = {
+            c:AUS ?= {
+                var:hr_test_succession_event_delivery_observable = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+}

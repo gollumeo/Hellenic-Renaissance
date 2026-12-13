@@ -1,0 +1,98 @@
+last_date = "1836.1.5"
+
+tests = {
+    abandon_hellenism_fixture_is_valid = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_abandon_hellenism_fixture_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_selects_orthodoxy = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_abandon_hellenism_fixture_valid = yes
+                country_has_state_religion = rel:orthodox
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_preserves_religious_populations = {
+        success = {
+            c:GRE ?= {
+                var:hr_test_abandon_hellenism_fixture_valid = yes
+
+                var:hr_test_hellenic_before_abandonment > 0
+
+                var:hr_test_hellenic_after_abandonment = var:hr_test_hellenic_before_abandonment
+
+                var:hr_test_orthodox_after_abandonment = var:hr_test_orthodox_before_abandonment
+
+                var:hr_test_population_after_abandonment = var:hr_test_population_before_abandonment
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    protestant_succession_fixture_is_valid = {
+        success = {
+            c:PRU ?= {
+                var:hr_test_protestant_succession_fixture_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_selects_protestantism_when_demographically_dominant = {
+        success = {
+            c:PRU ?= {
+                var:hr_test_protestant_succession_fixture_valid = yes
+                country_has_state_religion = rel:protestant
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    catholic_succession_fixture_is_valid = {
+        success = {
+            c:FRA ?= {
+                var:hr_test_catholic_succession_fixture_valid = yes
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+
+    abandoning_hellenism_selects_catholicism_when_demographically_dominant = {
+        success = {
+            c:FRA ?= {
+                var:hr_test_catholic_succession_fixture_valid = yes
+                country_has_state_religion = rel:catholic
+            }
+        }
+
+        fail = {
+            game_date > "1836.1.3"
+        }
+    }
+}
