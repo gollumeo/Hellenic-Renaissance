@@ -4,7 +4,7 @@ tests = {
     eligible_abandonment_request_applies_religious_successor = {
         success = {
             c:GRE ?= {
-                var:hr_test_abandonment_eligibility_fixture_valid = yes
+                var:hr_test_greek_abandonment_request_fixture_valid = yes
                 var:hr_test_abandonment_request_applied = yes
             }
         }
@@ -17,7 +17,7 @@ tests = {
     ineligible_abandonment_request_preserves_religious_state = {
         success = {
             c:PRU ?= {
-                var:hr_test_foreign_abandonment_fixture_valid = yes
+                var:hr_test_foreign_abandonment_request_fixture_valid = yes
                 var:hr_test_foreign_abandonment_request_preserved_state = yes
             }
         }

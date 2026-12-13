@@ -1,5 +1,4 @@
-﻿# Shared Prussian demographic preparation, then direct algorithm verification.
-hr_test_prussian_succession_prepare = {
+﻿hr_test_protestant_succession_setup = {
     effect = {
         c:PRU = {
             set_variable = {
@@ -7,12 +6,7 @@ hr_test_prussian_succession_prepare = {
                 value = no
             }
 
-            # Arrange
-
-            set_variable = hr_hellenism_restored
-
-            set_state_religion = rel:hr_hellenism
-
+            # Arrange: measure the actual pre-state immediately before the algorithm.
             save_temporary_scope_value_as = {
                 name = hr_test_prussian_total_population
                 value = {
@@ -59,13 +53,7 @@ hr_test_prussian_succession_prepare = {
 
                 set_variable = hr_test_protestant_succession_fixture_valid
             }
-        }
-    }
-}
 
-hr_test_protestant_succession_setup = {
-    effect = {
-        c:PRU = {
             hr_abandon_hellenism = yes
         }
     }

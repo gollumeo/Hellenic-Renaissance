@@ -1,12 +1,12 @@
 ﻿on_game_started = {
     on_actions = {
-        # GRE: prepare population once; run guarded scenarios before direct algorithm.
+        # GRE: shared population baseline; each scenario measures its own preconditions.
         hr_test_greek_succession_prepare
         hr_test_greek_abandonment_eligibility_setup
         hr_test_greek_abandonment_request_setup
         hr_test_pending_abandonment_request_setup
         hr_test_religious_succession_setup
-        # PRU: same arrangement; foreign requests must not mutate it.
+        # PRU: shared initial state; measure the direct algorithm pre-state after requests.
         hr_test_prussian_succession_prepare
         hr_test_foreign_abandonment_eligibility_setup
         hr_test_foreign_abandonment_request_setup
@@ -15,6 +15,7 @@
         hr_test_relative_majority_succession_setup
         hr_test_hellenic_majority_succession_setup
         hr_test_political_succession_setup
+        # KOR: intentional integration path from residual tie to first page.
         hr_test_residual_political_tie_setup
         hr_test_religious_succession_page_setup
         hr_test_religious_succession_three_candidate_page_setup

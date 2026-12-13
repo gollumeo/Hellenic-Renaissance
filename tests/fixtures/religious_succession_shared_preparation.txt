@@ -1,0 +1,20 @@
+﻿# Shared population baseline, executed once per country at game start.
+# Individual scenarios validate their own preconditions; never repeat conversion.
+hr_test_greek_succession_prepare = {
+    effect = {
+        c:GRE = {
+            set_variable = hr_hellenism_restored
+            set_state_religion = rel:hr_hellenism
+            hr_convert_initial_believers = yes
+        }
+    }
+}
+
+hr_test_prussian_succession_prepare = {
+    effect = {
+        c:PRU = {
+            set_variable = hr_hellenism_restored
+            set_state_religion = rel:hr_hellenism
+        }
+    }
+}

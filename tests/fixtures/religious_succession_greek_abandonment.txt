@@ -1,6 +1,4 @@
-﻿# Shared Greek demographic preparation, then direct algorithm verification.
-# The dispatcher runs intervening scenarios against this prepared population.
-hr_test_greek_succession_prepare = {
+﻿hr_test_religious_succession_setup = {
     effect = {
         c:GRE = {
             set_variable = {
@@ -8,11 +6,7 @@ hr_test_greek_succession_prepare = {
                 value = no
             }
 
-            # Arrange
-            set_variable = hr_hellenism_restored
-            set_state_religion = rel:hr_hellenism
-            hr_convert_initial_believers = yes
-
+            # Arrange: measure the actual pre-state immediately before the algorithm.
             set_variable = {
                 name = hr_test_population_before_abandonment
                 value = {
@@ -61,13 +55,7 @@ hr_test_greek_succession_prepare = {
                 }
                 set_variable = hr_test_abandon_hellenism_fixture_valid
             }
-        }
-    }
-}
 
-hr_test_religious_succession_setup = {
-    effect = {
-        c:GRE = {
             # Original algorithm test: call the effect directly.
             hr_abandon_hellenism = yes
 

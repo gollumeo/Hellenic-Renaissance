@@ -54,6 +54,7 @@
 hr_test_foreign_abandonment_request_setup = {
     effect = {
         c:PRU = {
+            set_variable = { name = hr_test_foreign_abandonment_request_fixture_valid value = no }
             set_variable = {
                 name = hr_test_foreign_abandonment_request_preserved_state
                 value = no
@@ -65,7 +66,10 @@ hr_test_foreign_abandonment_request_setup = {
                     has_variable = hr_hellenism_restored
                     any_scope_pop = { NOT = { religion = rel:hr_hellenism } }
                     NOT = { has_variable_list = hr_pending_religious_successors }
+                    NOT = { has_variable = hr_religious_succession_page_offset }
                 }
+
+                set_variable = { name = hr_test_foreign_abandonment_request_fixture_valid value = yes }
 
                 hr_request_hellenism_abandonment = yes
 

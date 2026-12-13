@@ -39,6 +39,30 @@
 
                 set_variable = hr_hellenism_restored
             }
+            # HR-016i.8b: a non-Hellenic state religion is independently denied.
+            set_variable = { name = hr_test_non_hellenic_abandonment_denied value = no }
+
+            if = {
+                limit = {
+                    hr_has_hellenic_state_religion = yes
+                    has_variable = hr_hellenism_restored
+                    any_scope_pop = { NOT = { religion = rel:hr_hellenism } }
+                    NOT = { has_variable_list = hr_pending_religious_successors }
+                    NOT = { has_variable = hr_religious_succession_page_offset }
+                }
+                set_state_religion = rel:orthodox
+
+                if = {
+                    limit = {
+                        has_variable = hr_hellenism_restored
+                        country_has_state_religion = rel:orthodox
+                        NOT = { hr_can_abandon_hellenism = yes }
+                    }
+                    set_variable = { name = hr_test_non_hellenic_abandonment_denied value = yes }
+                }
+
+                set_state_religion = rel:hr_hellenism
+            }
         }
     }
 }

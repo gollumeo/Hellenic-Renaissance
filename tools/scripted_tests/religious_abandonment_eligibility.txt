@@ -29,12 +29,7 @@ tests = {
     non_hellenic_greece_cannot_abandon_hellenism = {
         success = {
             c:GRE ?= {
-                has_variable = hr_hellenism_restored
-                country_has_state_religion = rel:orthodox
-
-                NOT = {
-                    hr_can_abandon_hellenism = yes
-                }
+                var:hr_test_non_hellenic_abandonment_denied = yes
             }
         }
 
